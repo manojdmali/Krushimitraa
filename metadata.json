@@ -1,0 +1,8 @@
+{
+  "name": "Krushimitraa.com",
+  "description": "Krushimitraa.com — Empowering Farmers with Smart Solutions. Direct farm-to-table organic storefront featuring single-origin spices, NMR-verified raw wild forest honey, traditional cold-pressed and Urukku Velichenna oils, and interactive 3D product inspection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

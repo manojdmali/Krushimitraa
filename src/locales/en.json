@@ -1,0 +1,631 @@
+{
+  "brand": {
+    "name": "Krushimitraa",
+    "domain": "Krushimitraa.com",
+    "tagline": "Empowering Farmers with Smart Solutions",
+    "pureBadge": "100% Pure Organic"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "story": "Story",
+    "purity": "Purity",
+    "contact": "Contact",
+    "bag": "Bag",
+    "login": "Log In",
+    "concierge": "Concierge",
+    "searchPlaceholder": "Search single-origin pepper, wild honey, Urukku coconut oil, turmeric...",
+    "clear": "Clear",
+    "language": "Language"
+  },
+  "categories": {
+    "All Products": "All Products",
+    "Whole Spices": "Whole Spices",
+    "Stone Ground": "Stone Ground",
+    "Wild Forest Honey": "Wild Forest Honey",
+    "Traditional Oils": "Traditional Oils",
+    "Desi Organic Seeds": "Desi Organic Seeds",
+    "Organic Fertilizers": "Organic Fertilizers",
+    "Bio-Pesticides": "Residue-Free Bio-Pesticides"
+  },
+  "categorySubtitles": {
+    "Wild Forest Honey": "Raw unheated tribal-foraged nectar",
+    "Whole Spices": "Single-estate Malabar & Idukki pods",
+    "Stone Ground": "Cool granite-milled heirloom powders",
+    "Traditional Oils": "Urukku Velichenna & wood-ghani oils",
+    "Desi Organic Seeds": "Open-pollinated non-GMO heirloom native seeds",
+    "Organic Fertilizers": "NPOP-approved vermicompost & liquid Jeevamrut",
+    "Bio-Pesticides": "100% residue-free cold-pressed neem & herbal shields"
+  },
+  "home": {
+    "heroTitle": "Pure Organic Harvests for a Healthier Everyday Kitchen",
+    "heroSubtitle": "Untouched by chemicals, heat-processing, or middlemen. Shop farm-direct single-origin spices, raw unheated wild forest honey, stone-ground turmeric, and traditional Urukku Velichenna oils—NMR lab verified for your family's everyday nutrition.",
+    "heroPoint1": "Chemical-Free Farming",
+    "heroPoint2": "Raw Live Enzymes",
+    "heroPoint3": "Zero Sugar Syrups or Dyes",
+    "ctaShop": "Shop Pure Harvests",
+    "ctaPurity": "Verify Lab Purity",
+    "statFarms": "Organic Partner Farms",
+    "statPesticides": "Pesticides Screened",
+    "statDelivery": "Free Source Delivery",
+    "heroCaptionTag": "100% NATURAL · RAW & UNREFINED",
+    "heroCaptionTitle": "Freshly Harvested & Packed at Source",
+    "preview3D": "3D Preview",
+    "stripDelivery": "Free insured delivery over ₹999",
+    "stripVerified": "100% pure organic, raw & NMR certified",
+    "stripFarmers": "Direct fair-value payouts to Indian farmers",
+    "organicKicker": "Pure Organic · Wholesome Daily Nutrition",
+    "organicTitle": "Real Organic Food That Nourishes Immunity, Digestion & Heart Health",
+    "organicDesc": "Industrial spices are often irradiated or stripped of essential oils, and commercial honey is heated and blended with sugar syrups. Krushimitraa keeps every harvest 100% raw, cold-processed, and biologically active—just as nature grew it.",
+    "organicCta": "Shop Healthy Essentials",
+    "healthPillars": [
+      {
+        "metric": "0% Chemicals",
+        "title": "Pure & Pesticide-Free",
+        "description": "Grown in living forest soil without synthetic sprays, preservatives, bleaching agents, or artificial colours. Screened across 240+ pesticide parameters."
+      },
+      {
+        "metric": "51.4% Lauric Acid",
+        "title": "Heart-Healthy Unrefined Oils",
+        "description": "Slow bronze-uruli Urukku Velichenna and Vagai wood-ghani sesame oil keep natural antioxidants, sesamol, and healthy medium-chain fats intact."
+      },
+      {
+        "metric": "9.2% Curcumin",
+        "title": "Daily Immunity & Gut Wellness",
+        "description": "Low-RPM stone-ground Lakadong turmeric paired with 6.1% piperine Malabar pepper and raw unheated honey rich in live diastase enzymes."
+      },
+      {
+        "metric": "48-Hr Source Pack",
+        "title": "Peak Aroma & Bio-Nutrients",
+        "description": "Harvested at natural maturity and sealed directly at partner estates in UV-protective glass so vital essential oils never degrade in warehouses."
+      }
+    ],
+    "collectionsKicker": "Direct Harvest Collections",
+    "collectionsTitle": "Shop by Category",
+    "browseCatalog": "Browse Full Catalog",
+    "harvestsLabel": "Harvests",
+    "fromPrice": "From",
+    "bestsellersKicker": "Most Ordered From Krushimitraa",
+    "bestsellersTitle": "Bestselling Organic Harvests",
+    "bestsellersDesc": "Add pure farm harvests directly to your bag or open the full catalog with filters.",
+    "viewAllProducts": "View All {count} Products & Filters",
+    "openFullListing": "Open Full Product Listing & Filters",
+    "farmerTitle": "Healthy Soil, Empowered Farmers & Honest Food",
+    "farmerDesc": "Krushimitraa equips smallholder spice growers and tribal honey collectives with on-farm moisture meters, regenerative organic practices, and direct D2C market access—delivering up to 68% higher farmgate earnings while guaranteeing chemical-free purity in your kitchen.",
+    "farmerPillar1Title": "Regenerative Farms",
+    "farmerPillar1Desc": "Chemical-free living soil",
+    "farmerPillar2Title": "NMR Lab Certified",
+    "farmerPillar2Desc": "Public purity dossier per jar",
+    "farmerPillar3Title": "Zero Middlemen",
+    "farmerPillar3Desc": "68% higher grower returns",
+    "farmerCta": "Read the Krushimitraa Farmer Covenant",
+    "vessel3DKicker": "Interactive 3D Preview",
+    "vessel3DTitle": "Inspect Our Craft Packaging",
+    "vesselTabs": {
+      "honey": "Honey",
+      "oil": "Oil",
+      "pepper": "Pepper",
+      "turmeric": "Turmeric"
+    },
+    "farmerStoreKicker": "Krushimitraa Farmer Store · NPOP Organic Law Compliant",
+    "farmerStoreTitle": "Desi Seeds, Organic Fertilizers & Residue-Free Bio-Pesticides",
+    "farmerStoreDesc": "Certified organic farming inputs built for Indian growers—save heirloom desi seeds, rebuild living soil carbon, and protect crops with 0% chemical residue.",
+    "farmerStoreCta": "Shop All Farmer Inputs",
+    "inputsLabel": "Inputs",
+    "heroSlider": {
+      "featuredSpotlight": "Featured Product",
+      "quickAdd": "Add to Bag",
+      "inspect3D": "3D View",
+      "pause": "Pause",
+      "play": "Auto-Play",
+      "trendingRailTitle": "Featured Organic Highlights",
+      "slides": [
+        {
+          "id": "slide-harvest",
+          "productId": "shy-honey-01",
+          "badge": "FEATURED HARVEST · 100% PURE ORGANIC",
+          "shortTab": "Wild Honey & Spices",
+          "title": "Pure Organic Harvests for a Healthier Everyday Kitchen",
+          "subtitle": "Unheated Western Ghats wild forest honey, 9.2% curcumin Lakadong turmeric, and bronze-uruli virgin coconut oil—NMR lab verified and packed at source.",
+          "metaPoints": ["0% Chemicals", "400 MHz NMR Certified", "Packed at Source"],
+          "primaryCta": "Shop Pure Harvests",
+          "secondaryCta": "3D Preview",
+          "actionType": "shop-kitchen"
+        },
+        {
+          "id": "slide-seeds",
+          "productId": "km-seed-01",
+          "badge": "FARMER STORE · NON-GMO DESI SEEDS",
+          "shortTab": "Desi Heirloom Seeds",
+          "title": "Native Desi Seeds & Living Soil Fertilizers for Farmers",
+          "subtitle": "Open-pollinated Indian heirloom vegetable & Khapli wheat seeds with 94%+ germination—seed-savable every season with zero synthetic chemical coatings.",
+          "metaPoints": ["94.6% Germination", "Seed-Savable Heirloom", "NPOP Organic Compliant"],
+          "primaryCta": "Shop Farmer Inputs",
+          "secondaryCta": "Inspect Seed Kit",
+          "actionType": "shop-seeds"
+        },
+        {
+          "id": "slide-biopesticide",
+          "productId": "km-pest-01",
+          "badge": "ORGANIC LAW SAFE · 0% RESIDUE",
+          "shortTab": "Residue-Free Protection",
+          "title": "Residue-Free Bio-Pesticides Accepted Under Organic Laws",
+          "subtitle": "Cold-pressed 1500 PPM Azadirachtin Neem Oil and 10-leaf Dashparni Ark protect crops from sucking pests with a 0-day harvest interval—safe for honeybees and export.",
+          "metaPoints": ["0-Day Harvest Interval", "1500 PPM Azadirachtin", "Honeybee & Soil Safe"],
+          "primaryCta": "Shop Bio-Pesticides",
+          "secondaryCta": "Verify Lab Purity",
+          "actionType": "shop-pesticides"
+        },
+        {
+          "id": "slide-stories",
+          "productId": "km-fert-01",
+          "badge": "REAL FARM IMPACT · +38% NET PROFIT",
+          "shortTab": "Farmer Success Stories",
+          "title": "From Chemical Burnout to Export-Grade Organic Harvests",
+          "subtitle": "See how Nashik, Satara, and Belagavi growers switched to Krushimitraa desi seeds, NPOP vermicompost, and herbal sprays to double farmgate value.",
+          "metaPoints": ["+38% Net Farm Profit", "0.0% Pesticide Residue", "42+ Partner Farms"],
+          "primaryCta": "Read Success Stories",
+          "secondaryCta": "Shop Vermicompost",
+          "actionType": "scroll-stories"
+        }
+      ]
+    }
+  },
+  "successStories": {
+    "kicker": "Proven in Indian Fields",
+    "title": "Farmer Success Stories",
+    "subtitle": "Real growers who switched to Krushimitraa desi seeds, NPOP organic fertilizers, and residue-free bio-pesticides—achieving healthier soils, export-grade harvests, and higher farm profits.",
+    "verifiedBadge": "Verified Partner Farmer",
+    "productsUsedLabel": "Krushimitraa Inputs Used",
+    "shopThisInput": "View Input",
+    "ctaStartOrganic": "Shop Farmer Organic Inputs",
+    "stories": [
+      {
+        "id": "story-patil",
+        "farmerName": "Rajeshwar Patil",
+        "location": "Niphad, Nashik · Maharashtra",
+        "farmSize": "6.5 Acres · Vegetables & Tomatoes",
+        "headline": "Zero Chemical Rejections & 38% Higher Market Return",
+        "quote": "Earlier, synthetic sprays burned our soil and left residues that export buyers rejected. After switching to Krushimitraa Desi Seeds, NPOP Vermicompost, and 1500 PPM Neem Bio-Pesticide, our tomatoes passed residue-free lab checks on the very first harvest.",
+        "metrics": [
+          { "value": "+38%", "label": "Net Profit Growth" },
+          { "value": "0.0%", "label": "Pesticide Residue" },
+          { "value": "₹42,000", "label": "Chemical Cost Saved" }
+        ]
+      },
+      {
+        "id": "story-deshmukh",
+        "farmerName": "Sunita Deshmukh",
+        "location": "Wai, Satara · Maharashtra",
+        "farmSize": "4 Acres · Khapli Emmer Wheat",
+        "headline": "2x Crop Value With Drought-Resilient Desi Khapli Seeds",
+        "quote": "With Krushimitraa Khapli Emmer seeds and Jeevamrut Seaweed Bio-Fertilizer, our rainfed plot survived a dry spell effortlessly. Direct organic buyers paid double the regular mandi rate—and we saved our own desi seeds for next season.",
+        "metrics": [
+          { "value": "2.1×", "label": "Farmgate Price" },
+          { "value": "95%", "label": "Seed Germination" },
+          { "value": "30%", "label": "Less Irrigation" }
+        ]
+      },
+      {
+        "id": "story-kulkarni",
+        "farmerName": "Harishchandra Kulkarni",
+        "location": "Khanapur, Belagavi · Karnataka",
+        "farmSize": "5 Acres · Organic Turmeric & Pulses",
+        "headline": "Living Earthworms Returned Within Two Seasons",
+        "quote": "Dashparni Ark kept caterpillars and sucking pests away without harming honeybees or soil earthworms. Combined with Krushimitraa enriched vermicompost, our organic turmeric reached 9% curcumin and qualified for NPOP organic certification.",
+        "metrics": [
+          { "value": "NPOP", "label": "Organic Certified" },
+          { "value": "+31%", "label": "Rhizome Weight" },
+          { "value": "100%", "label": "Bee & Soil Safe" }
+        ]
+      }
+    ]
+  },
+  "shop": {
+    "storeKicker": "Direct Farm & Grower Store",
+    "storeTitle": "Shop Organic Harvests & Farmer Inputs",
+    "storeSubtitle": "Order pure farm-to-table harvests alongside desi seeds, NPOP organic fertilizers, and residue-free bio-pesticides.",
+    "segmentAll": "All Products",
+    "segmentKitchen": "Organic Kitchen Harvests",
+    "segmentFarmer": "Farmer Organic Inputs",
+    "trustDelivery": "Free delivery over ₹999",
+    "trustNatural": "100% natural & NPOP/NMR verified",
+    "trustPacked": "Packed fresh at source",
+    "showingOf": "Showing {shown} of {total} products",
+    "hideFilters": "Hide Filters",
+    "showFilters": "Show Filters",
+    "filters": "Filters",
+    "refineHarvest": "Refine Harvest",
+    "filterProducts": "Filter Products",
+    "categoryLabel": "Category",
+    "priceRangeLabel": "Price Range",
+    "customerReviewLabel": "Avg. Customer Review",
+    "reset": "Reset",
+    "any": "Any",
+    "active": "Active",
+    "clearAll": "Clear all",
+    "showProductsCount": "Show {count} Products",
+    "sortBy": "Sort by",
+    "sortOptions": {
+      "featured": "Featured",
+      "price-asc": "Price: Low to High",
+      "price-desc": "Price: High to Low",
+      "rating-desc": "Avg. Customer Review",
+      "newest": "Newest First"
+    },
+    "priceOptions": {
+      "all": "All Prices",
+      "under-250": "Under ₹250",
+      "250-500": "₹250 – ₹500",
+      "500-1000": "₹500 – ₹1,000",
+      "over-1000": "Over ₹1,000"
+    },
+    "andUp": "& Up",
+    "sidebarNmrNote": "Every Krushimitraa batch is individually NMR & NABL lab tested for purity before sealing at source.",
+    "noMatchesTitle": "No harvests match your current filters",
+    "noMatchesDesc": "Try expanding your price range or browsing all Krushimitraa collections.",
+    "resetAllFilters": "Reset All Filters",
+    "addedToBagToast": "Added {name} to bag"
+  },
+  "card": {
+    "add": "Add",
+    "soldOut": "Sold Out",
+    "soldOutBadge": "SOLD OUT",
+    "view3D": "3D"
+  },
+  "modal": {
+    "interactive3D": "Interactive 3D",
+    "studioPhoto": "Studio Photo",
+    "batch": "Batch",
+    "verifiedReviews": "verified reviews",
+    "savePercent": "Save {percent}%",
+    "inclTaxes": "Incl. all taxes",
+    "elevation": "Elevation",
+    "tastingProfile": "Aroma & Tasting Profile",
+    "labVerified": "Lab Verified",
+    "certificate": "Certificate",
+    "hide": "Hide",
+    "purityStatus": "Purity Status",
+    "accreditedLab": "Accredited Lab",
+    "testedOn": "Tested On",
+    "adulterationScreen": "Adulteration Screen",
+    "pesticidesMetals": "Pesticides & Metals",
+    "soldOutLong": "Currently Sold Out — Next Harvest Soon",
+    "inBag": "in Bag",
+    "addToBag": "Add to Bag"
+  },
+  "cart": {
+    "title": "Your Harvest Bag",
+    "checkoutTitle": "Delivery & Payment",
+    "confirmedTitle": "Order Confirmed",
+    "freeUnlocked": "Free insured source delivery unlocked",
+    "addMoreFree": "Add ₹{amount} more for free delivery",
+    "emptyTitle": "Your harvest bag is empty",
+    "emptyDesc": "Explore NMR-verified wild forest honey, Malabar spices, and traditional oils packed at source.",
+    "browseCatalog": "Browse Catalog",
+    "subtotal": "Subtotal",
+    "savings": "Direct Harvest Savings",
+    "delivery": "Delivery",
+    "free": "FREE",
+    "total": "Total",
+    "proceedCheckout": "Proceed to Checkout",
+    "confirmOrder": "Confirm {method} Order",
+    "fullName": "Full Name *",
+    "phone": "Mobile / WhatsApp Number *",
+    "address": "Street Address *",
+    "city": "City",
+    "pincode": "PIN Code *",
+    "paymentMethod": "Payment Method",
+    "upiTitle": "UPI / Cards",
+    "upiSub": "Instant verification",
+    "codTitle": "Cash on Delivery",
+    "codSub": "Pay at doorstep",
+    "validationError": "Please enter your name, valid 10-digit phone number, address, and 6-digit PIN code.",
+    "orderConfirmedTag": "ORDER #{id} CONFIRMED",
+    "thankYou": "Thank you, {name}",
+    "confirmedNote": "Your fresh harvest is being packed at source with NMR batch certificates included.",
+    "itemsLabel": "Items",
+    "itemsUnit": "items",
+    "totalPaid": "Total Paid / Payable",
+    "whatsappUpdates": "WhatsApp Updates",
+    "dispatch": "Dispatch",
+    "dispatchEta": "Within 24 hrs from Krushimitraa Source Packhouse",
+    "continueExploring": "Continue Exploring Harvests"
+  },
+  "purity": {
+    "kicker": "NMR & NABL Transparency",
+    "title": "Every Single Batch Verified Before Sealing",
+    "desc": "Standard FSSAI parameters cannot detect modern rice-syrup honey adulteration or exhausted spice buds. Every Krushimitraa harvest is screened via 400 MHz 1H-NMR spectroscopy, HPLC alkaloid assays, and 240+ pesticide residue checks at independent NABL-accredited laboratories.",
+    "stat1": "C3/C4 Sugar Syrups",
+    "stat2": "Pesticides Screened",
+    "stat3": "Batch Traceability",
+    "verifyTitle": "Verify Your Batch Certificate",
+    "verifyDesc": "Search by batch code (e.g. SHY-NMR-2611A) or select a current harvest below.",
+    "searchPlaceholder": "Search batch code or product...",
+    "noBatch": "No batch matched your search. Try clearing the search box.",
+    "certificateLabel": "CERTIFICATE",
+    "passedAll": "Passed All Screens",
+    "methodLabel": "Analytical Method",
+    "adulterationLabel": "Adulteration Check",
+    "labLabel": "Accredited Laboratory",
+    "heavyMetalsLabel": "Heavy Metals Screen",
+    "pesticideLabel": "Pesticide Residue",
+    "inspect3D": "Inspect Vessel in 3D",
+    "shopAll": "Shop All Harvests",
+    "bandKicker": "Independent 400 MHz NMR & NABL Lab Verification",
+    "bandTitle": "Zero Adulteration. Public Lab Dossiers for Every Jar.",
+    "bandDesc": "From C4-sugar-free raw forest honey to 9.2% curcumin Lakadong turmeric and 51.4% lauric acid Urukku Velichenna, inspect the analytical certificate matching your jar's batch stamp.",
+    "bandCta": "Inspect Lab Reports"
+  },
+  "story": {
+    "title": "Direct Farm Harvests & Smart Grower Partnerships",
+    "desc": "Krushimitraa began with a clear mission: empower Indian farmers with smart harvest grading, transparent NMR lab certification, and direct access to discerning households. We partner with 42 smallholder cooperatives and tribal foraging families across the Western Ghats so heirloom spices, raw honey, and Urukku oils reach you untouched.",
+    "ctaHarvest": "Explore Current Harvest",
+    "ctaLab": "View NMR Lab Reports",
+    "pillars": [
+      {
+        "num": "01.",
+        "title": "Direct Fair-Value Harvest",
+        "body": "Growers and tribal foragers receive up to 68% higher farmgate returns than regional mandi auctions, paid within 48 hours of moisture verification."
+      },
+      {
+        "num": "02.",
+        "title": "Smart Source Grading",
+        "body": "We equip partner collectives with moisture analysis and lot-level QR traceability so every jar carries its exact harvest region and NABL test dossier."
+      },
+      {
+        "num": "03.",
+        "title": "Traditional Slow Craft",
+        "body": "From bronze-uruli Urukku Velichenna oil to low-RPM granite chakki turmeric milling and unheated muslin-strained forest honey, nothing is rushed."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Harvest Concierge",
+    "title": "Speak With Our Source Desk",
+    "desc": "Questions about an NMR lab dossier, seasonal wild honey drops, culinary bulk orders, or corporate gift hampers? Our source concierge responds within two hours.",
+    "hubTitle": "Krushimitraa Source Hub",
+    "hubAddress": "Plot 14, Krushimitraa Agri-Craft Estate, Mulshi Road, Pune — 412115, Maharashtra",
+    "complianceTitle": "Compliance & Licensing",
+    "chatWhatsapp": "Chat on WhatsApp Concierge",
+    "writeUs": "Write to Us",
+    "yourName": "Your Name *",
+    "emailAddress": "Email Address *",
+    "topic": "Topic",
+    "topics": [
+      "Harvest & Batch Inquiry",
+      "NMR Lab Report Request",
+      "Chef / Restaurant Wholesale",
+      "Festive & Corporate Gifting"
+    ],
+    "message": "Message *",
+    "messagePlaceholder": "Share your batch code, product question, or order details...",
+    "sendMessage": "Send Message",
+    "receivedTitle": "Message Received",
+    "receivedDesc": "Thank you, {name}. Our concierge team has logged your note and will reply to {email} shortly.",
+    "sendAnother": "Send Another Inquiry"
+  },
+  "concierge": {
+    "title": "Krushimitraa Concierge",
+    "subtitle": "Krushimitraa.com · Replies fast",
+    "intro": "Ask our harvest specialists about NMR lab certificates, farm origins, or quick WhatsApp ordering.",
+    "continueWhatsapp": "Continue on WhatsApp",
+    "fabLabel": "WhatsApp Concierge",
+    "defaultPrompt": "Hi Krushimitraa Concierge, can you recommend a raw wild forest honey and spice starter bundle?",
+    "quickPrompts": [
+      "Verify an NMR honey batch code",
+      "Recommend spices & Urukku oil for daily cooking",
+      "Inquire about bulk or festive gifting hampers",
+      "Track my Krushimitraa order"
+    ]
+  },
+  "login": {
+    "memberTitle": "Krushimitraa Member",
+    "savedWishlist": "Saved Wishlist Items",
+    "memberPerk": "Member Perk",
+    "earlyAccess": "Early Harvest Access",
+    "signOut": "Sign Out",
+    "signInTitle": "Sign In to Krushimitraa",
+    "signInDesc": "Save your wishlist and receive alerts when seasonal micro-harvests go live on Krushimitraa.com.",
+    "emailLabel": "Email Address",
+    "continueBtn": "Continue"
+  },
+  "footer": {
+    "promise1": "100% Lab Certified (NMR & NABL)",
+    "promise2": "Raw, Unheated & Cold-Milled",
+    "promise3": "Direct Fair-Value Harvest",
+    "blurb": "Empowering Farmers with Smart Solutions. Direct farm-to-table single-origin spices, raw wild forest honey, and traditional oils—NMR lab verified and packed at source.",
+    "collections": "Collections",
+    "heritage": "Heritage",
+    "concierge": "Concierge",
+    "homeShowcase": "Home Showcase",
+    "farmerCovenant": "Farmer Covenant & Story",
+    "labReports": "NMR & NABL Lab Reports",
+    "packhouseContact": "Source Packhouse & Contact",
+    "whatsappQuickChat": "WhatsApp Quick-Chat",
+    "copyright": "© 2026 Krushimitraa.com. All rights reserved.",
+    "bottomLine": "100% Lab Certified · Raw & Unheated · Direct Fair-Value Harvest"
+  },
+  "products": {
+    "shy-honey-01": {
+      "name": "Western Ghats Wild Forest Honey",
+      "subtitle": "Unheated Apis dorsata raw nectar harvested by Soliga foragers",
+      "microHeader": "TRIBAL FORAGED",
+      "originTag": "RAW FOREST",
+      "originRegion": "Biligirirangana Hills, Western Ghats",
+      "description": "Sustainably clipped from wild rock-bee combs deep inside protected deciduous canopies. Gravity-strained through unbleached muslin without heating or ultrafiltration so live diastase enzymes and wild pollen remain intact.",
+      "tastingNotes": ["Wild Jamun Blossom", "Warm Beeswax", "Dark Caramel Finish"]
+    },
+    "shy-oil-01": {
+      "name": "Urukku Velichenna Virgin Coconut Oil",
+      "subtitle": "Traditional slow-simmered bronze uruli extraction from fresh coconut milk",
+      "microHeader": "URUKKU VELICHENNA",
+      "originTag": "HERITAGE RECIPE",
+      "originRegion": "Thrissur Homesteads, Kerala",
+      "description": "Crafted using the ancestral Kerala nursery method: first-press milk from sun-matured West Coast Tall coconuts is gently reduced in heavy bell-metal urulis until crystalline aromatic oil separates naturally.",
+      "tastingNotes": ["Toasted Fresh Coconut", "Silky Sweet Aroma", "51.4% Lauric Acid"]
+    },
+    "shy-spice-01": {
+      "name": "Tellicherry Extra Bold Black Pepper",
+      "subtitle": "Vine-ripened 4.8mm Malabar peppercorns with 6.1% natural piperine",
+      "microHeader": "TGSEB MALABAR",
+      "originTag": "SINGLE ESTATE",
+      "originRegion": "Wayanad Pepper Slopes, Kerala",
+      "description": "Left on the vine until a blush of crimson appears before hand-picking and slow sun-drying on woven bamboo mats. Bursting with citrusy pine volatile oils and lingering woody heat.",
+      "tastingNotes": ["Bright Citrus Zest", "Cedarwood", "Crisp Piperine Warmth"]
+    },
+    "shy-ground-01": {
+      "name": "Heirloom Lakadong Turmeric",
+      "subtitle": "Slow granite stone-ground rhizomes lab-tested at 9.2% curcumin",
+      "microHeader": "9.2% CURCUMIN",
+      "originTag": "STONE GROUND",
+      "originRegion": "West Jaintia & Partner Organic Farms",
+      "description": "Cultivated without synthetic fertilizers and cold-milled in low-RPM granite chakkis below 38°C to preserve delicate turmerones and deep saffron-amber curcuminoids.",
+      "tastingNotes": ["Fresh Ginger Root", "Earthy Saffron", "Sweet Woody Undertone"]
+    },
+    "shy-spice-02": {
+      "name": "Idukki 8mm Bold Green Cardamom",
+      "subtitle": "Shade-cured emerald pods bursting with aromatic cineole seeds",
+      "microHeader": "IDUKKI HIGHLANDS",
+      "originTag": "SHADE DRIED",
+      "originRegion": "Cardamom Hills, Idukki",
+      "description": "Hand-selected 8mm+ Alleppey Green Extra Bold pods dried gently in wood-fired curing chambers to lock in vibrant emerald skin and jet-black resinous seeds.",
+      "tastingNotes": ["Cool Eucalyptus", "Sweet Floral Mint", "Warm Camphor"]
+    },
+    "shy-honey-02": {
+      "name": "Nilgiri High-Altitude Forest Honey",
+      "subtitle": "Light golden wildflower nectar from shola grassland meadows",
+      "microHeader": "HIGH-ALTITUDE HIVES",
+      "originTag": "RAW FOREST",
+      "originRegion": "Nilgiri Biosphere, Tamil Nadu",
+      "description": "Foraged from native shola forest wildflowers and eucalyptus blossoms at high elevation. Naturally crystallizes in cool weather—a hallmark of raw, unpasteurized honey.",
+      "tastingNotes": ["Meadow Wildflower", "Delicate Citrus", "Crisp Herbal Finish"]
+    },
+    "shy-oil-02": {
+      "name": "Wood-Pressed Black Sesame Oil",
+      "subtitle": "Slow Vagai wood-ghani cold extraction with rich nutty antioxidants",
+      "microHeader": "VAGAI WOOD GHANI",
+      "originTag": "COLD PRESSED",
+      "originRegion": "Erode & Western Ghats Foothills",
+      "description": "Pressed at just 12 RPM inside a seasoned Vagai timber pestle alongside a whisper of palm jaggery—the ancestral South Indian technique that yields deep golden, aromatic sesame oil.",
+      "tastingNotes": ["Roasted Black Sesame", "Velvety Nutty Depth", "Sesamol Rich"]
+    },
+    "shy-ground-02": {
+      "name": "Byadgi Sun-Dried Crimson Chilli",
+      "subtitle": "Mild fruity heat with vibrant natural ASTA crimson colour",
+      "microHeader": "COLD MILLED",
+      "originTag": "STONE GROUND",
+      "originRegion": "Haveri & Malnad Belt, Karnataka",
+      "description": "Authentic wrinkled Byadgi Kaddi chillies sun-dried whole and stone-ground in small weekly batches. Imparts a lush ruby sheen to curries and tadkas without harsh burning heat.",
+      "tastingNotes": ["Sun-Dried Plum", "Gentle Smoky Sweet", "Low Scoville Warmth"]
+    },
+    "shy-honey-03": {
+      "name": "Coorg Coffee Blossom Raw Honey",
+      "subtitle": "Single-bloom spring harvest from shade-grown Arabica estates",
+      "microHeader": "SHADE-GROWN ESTATES",
+      "originTag": "SINGLE BLOOM",
+      "originRegion": "Madikeri, Kodagu (Coorg)",
+      "description": "Harvested during the brief two-week white coffee blossom bloom across Kodagu rainforest plantations. Silky dark-amber honey with unmistakable notes of jasmine and roasted cacao.",
+      "tastingNotes": ["White Coffee Flower", "Molasses Toffee", "Hint of Cocoa"]
+    },
+    "shy-spice-03": {
+      "name": "True Alba Ceylon Cinnamon Quills",
+      "subtitle": "Paper-thin hand-rolled inner bark with ultra-low natural coumarin",
+      "microHeader": "HAND ROLLED",
+      "originTag": "LOW COUMARIN",
+      "originRegion": "Western Ghats & Southern Groves",
+      "description": "Authentic Cinnamomum verum peeled by hand into multi-layered cigar-like quills that crumble effortlessly between your fingers. Delicate citrus-sweet warmth safe for daily herbal infusions.",
+      "tastingNotes": ["Sweet Honeyed Bark", "Soft Clove", "Bright Orange Peel"]
+    },
+    "shy-oil-03": {
+      "name": "A2 Bilona Cultured Forest Ghee",
+      "subtitle": "Hand-churned curd ghee from free-grazing Malnad Gidda heritage cows",
+      "microHeader": "MALNAD GIDDA A2",
+      "originTag": "HERITAGE RECIPE",
+      "originRegion": "Shimoga Forest Pastures, Karnataka",
+      "description": "Prepared strictly via the Vedic bilona method: whole A2 milk from forest-grazing dwarf Malnad Gidda cows is cultured into earthen-pot curd, hand-churned with a wooden mathani, and slow-clarified.",
+      "tastingNotes": ["Granular Golden Danedar", "Browned Hazelnut", "Herb-Rich Aroma"]
+    },
+    "shy-spice-04": {
+      "name": "Kanyakumari Heritage Whole Cloves",
+      "subtitle": "Unopened plump crimson-brown buds rich in natural eugenol oil",
+      "microHeader": "HIGH EUGENOL",
+      "originTag": "SUN CURED",
+      "originRegion": "Mahendragiri Hills, Kanyakumari",
+      "description": "GI-heritage Kanyakumari cloves picked at peak pink bud stage and never oil-extracted. Float vertically in water—a time-honored kitchen test proving full essential oil potency.",
+      "tastingNotes": ["Warm Balsamic Spice", "Sweet Camphor", "Lingering Richness"]
+    },
+    "shy-ground-03": {
+      "name": "Roasted Coriander & Cumin Blend",
+      "subtitle": "Small-batch iron-skillet roasted dhania-jeera milled on cool stone",
+      "microHeader": "SMALL-BATCH ROAST",
+      "originTag": "STONE GROUND",
+      "originRegion": "Sahyadri Mill House, Maharashtra",
+      "description": "Fragrant heirloom Indori coriander seeds and Unjha cumin gently toasted over cast iron before slow granite grinding. Opens immediately with warm lemon-peel and nutty hearth notes.",
+      "tastingNotes": ["Toasted Lemon Peel", "Warm Earthy Cumin", "Fresh Pantry Aroma"]
+    },
+    "shy-honey-04": {
+      "name": "Wayanad Stingless Bee Honey",
+      "subtitle": "Ultra-rare Cheruthen micro-harvest prized in traditional Ayurveda",
+      "microHeader": "CHERUTHEN ELIXIR",
+      "originTag": "RARE HARVEST",
+      "originRegion": "Wayanad Rainforest Canopy, Kerala",
+      "description": "Collected in thimblefuls from wild Tetragonula stingless bees nesting inside hollow forest trunks. Naturally tangy, trehalulose-rich elixir harvested only once a year after monsoon bloom.",
+      "tastingNotes": ["Tangy Forest Berry", "Propolis Resin", "Complex Herbal Finish"]
+    },
+    "km-seed-01": {
+      "name": "Desi Heirloom Vegetable Seed Kit",
+      "subtitle": "12 open-pollinated non-GMO native vegetable varieties with 94% germination",
+      "microHeader": "DESI OPEN-POLLINATED",
+      "originTag": "NON-GMO SEEDS",
+      "originRegion": "Sahyadri Community Seed Bank, Pune",
+      "description": "Preserved by multi-generation Maharashtra seed-keeper families: untreated desi tomato, cluster bean, okra, brinjal, spinach, fenugreek, ridge gourd, and chilli seeds. Farmers can save seeds from every harvest with zero chemical coating.",
+      "tastingNotes": ["94% Germination Verified", "Seed-Savable Next Season", "Zero Chemical Coating"]
+    },
+    "km-seed-02": {
+      "name": "Khapli Emmer Wheat Desi Seeds",
+      "subtitle": "Drought-resilient native Sahyadri heirloom grain seed for organic farms",
+      "microHeader": "HERITAGE KHAPLI",
+      "originTag": "DESI GRAIN SEED",
+      "originRegion": "Satara & Sangli Rainfed Farms, Maharashtra",
+      "description": "Traditional low-glycemic Khapli (Emmer) wheat landrace adapted to rainfed and organic Indian soils. Naturally resistant to stem rust, requiring minimal irrigation while commanding 2x premium prices in organic grain markets.",
+      "tastingNotes": ["High Rust Tolerance", "Rainfed & Low Water", "2x Organic Market Value"]
+    },
+    "km-fert-01": {
+      "name": "NPOP Enriched Earthworm Vermicompost",
+      "subtitle": "Living organic humus approved for certified organic soil regeneration",
+      "microHeader": "NPOP CERTIFIED INPUT",
+      "originTag": "ORGANIC MANURE",
+      "originRegion": "Mulshi & Kolhapur Organic Goshala Units",
+      "description": "Produced by Eisenia fetida earthworms fed exclusively on desi cow dung and crop residues—never urban waste. Packed with humic acid, nitrogen-fixing Azotobacter, and moisture-holding organic carbon for faster root growth.",
+      "tastingNotes": ["18.5% Organic Carbon", "Live Beneficial Microbes", "NPOP Organic Compliant"]
+    },
+    "km-fert-02": {
+      "name": "Jeevamrut & Seaweed Liquid Bio-Fertilizer",
+      "subtitle": "Concentrated microbial soil tonic + kelp extract for flowering & yield",
+      "microHeader": "BIO-STIMULANT",
+      "originTag": "ORGANIC GROWTH",
+      "originRegion": "Konkan Coastal Bio-Fermentation Unit",
+      "description": "Combines traditional fermented desi-cow Jeevamrut microbes with cold-extracted coastal seaweed micronutrients. Drip-irrigation and foliar spray friendly; boosts root uptake, flower retention, and fruit weight under organic standards.",
+      "tastingNotes": ["Drip & Foliar Ready", "Live Beneficial Microbes", "Approved for Organic Farms"]
+    },
+    "km-pest-01": {
+      "name": "Cold-Pressed 1500 PPM Neem Bio-Pesticide",
+      "subtitle": "Residue-free botanical crop shield compliant with NPOP organic laws",
+      "microHeader": "AZADIRACHTIN 1500 PPM",
+      "originTag": "RESIDUE FREE",
+      "originRegion": "Nashik & Vidarbha Cold-Press Cooperatives",
+      "description": "Single-press cold-extracted neem kernel oil standardized to 1500 PPM Azadirachtin with natural plant emulsifier. Breaks sucking-pest life cycles (aphids, whitefly, thrips, mites) with 0-day pre-harvest interval and zero toxic residue.",
+      "tastingNotes": ["0-Day Harvest Interval", "Honeybee & Soil Safe", "NPOP Organic Law Approved"]
+    },
+    "km-pest-02": {
+      "name": "Dashparni Ark & Herbal Pest Repellent",
+      "subtitle": "Traditional 10-leaf fermented botanical shield safe for bees & organic soil",
+      "microHeader": "10-LEAF HERBAL ARK",
+      "originTag": "ORGANIC LAW SAFE",
+      "originRegion": "Sahyadri Natural Farming Collective",
+      "description": "Slow-fermented 40-day extract of 10 potent native leaves including Neem, Karanj, Nirgudi, Custard Apple, and Papaya enriched with garlic-ginger alkaloids. Protects vegetables, grapes, and pulses from caterpillars without harming pollinators.",
+      "tastingNotes": ["10 Native Medicinal Leaves", "Zero Chemical Residue", "Pollinator & Earthworm Safe"]
+    }
+  }
+}
