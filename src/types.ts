@@ -20,7 +20,7 @@ export type SortOption =
   | 'rating-desc'
   | 'newest';
 
-export type NavSection = 'home' | 'shop' | 'story' | 'purity' | 'contact';
+export type NavSection = 'home' | 'shop' | 'story' | 'purity' | 'profile' | 'privacy' | 'contact';
 
 export type VesselType = 'honey_jar' | 'oil_bottle' | 'spice_jar' | 'stone_crock';
 

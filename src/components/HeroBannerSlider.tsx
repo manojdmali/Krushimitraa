@@ -2,16 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
-  Box,
   ChevronLeft,
   ChevronRight,
-  Minus,
   Pause,
   Play,
   Plus,
   ShoppingBag,
-  Sparkles,
-  Star,
 } from 'lucide-react';
 import { CategoryFilter, Product } from '../types';
 import { FARMER_SUCCESS_IMAGE, HOME_HERO_IMAGE, PRODUCTS } from '../data/products';
@@ -56,13 +52,13 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
   const slider = t.home.heroSlider;
   const slides = slider.slides;
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [[activeIndex, direction], setSlideState] = useState<[number, number]>([0, 1]);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const slideCount = slides.length;
-  const safeIndex = activeIndex % slideCount;
+  const safeIndex = ((activeIndex % slideCount) + slideCount) % slideCount;
   const currentSlide = slides[safeIndex];
   const featuredProduct =
     PRODUCTS.find((p) => p.id === currentSlide.productId) ?? PRODUCTS[0];
@@ -70,12 +66,19 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
   const featuredQty = getCartQuantity(featuredProduct.id);
   const bgMeta = SLIDE_IMAGES[currentSlide.id] ?? { src: HOME_HERO_IMAGE, pos: 'object-center' };
 
+  const goToIndex = useCallback((nextIdx: number) => {
+    setSlideState(([prev]) => {
+      const dir = nextIdx >= prev ? 1 : -1;
+      return [nextIdx, dir];
+    });
+  }, []);
+
   const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % slideCount);
+    setSlideState(([prev]) => [(prev + 1) % slideCount, 1]);
   }, [slideCount]);
 
   const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
+    setSlideState(([prev]) => [(prev - 1 + slideCount) % slideCount, -1]);
   }, [slideCount]);
 
   useEffect(() => {
@@ -136,452 +139,235 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
     <section
       aria-roledescription="carousel"
       aria-label={t.brand.name}
+      className="bg-[#FAF8F5] pt-3 sm:pt-5 pb-3 sm:pb-4 select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative overflow-hidden bg-[#0F2419] text-[#FAF8F5] select-none"
     >
-      {/* Full-Bleed Animated Hero Stage */}
-      <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[560px] flex flex-col justify-between">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={currentSlide.id}
-            initial={{ opacity: 0.25, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.15 }}
-            transition={{
-              opacity: { duration: 0.55, ease: EASE_OUT },
-              scale: { duration: 6.8, ease: 'easeOut' },
-            }}
-            className="absolute inset-0 z-0"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Traditional Indian Heritage Framed Card — Fixed Height Across All Slides */}
+        <div className="relative h-[432px] sm:h-[490px] md:h-[420px] lg:h-[450px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#132E1F] border-2 border-[#D4A44D]/60 shadow-[0_14px_36px_-14px_rgba(19,46,31,0.38)]">
+          {/* Subtle Inner Brass Hairline Frame */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[5px] rounded-[13px] sm:rounded-[19px] border border-[#E5B769]/25 z-20"
+          />
+
+          {/* Top Traditional Indian Kangura / Brass Border Trim */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 right-0 w-full h-2.5 text-[#E5B769]/40 z-20"
+            preserveAspectRatio="none"
+            viewBox="0 0 400 10"
+            fill="currentColor"
           >
-            <img
-              src={bgMeta.src}
-              alt={currentSlide.title}
-              referrerPolicy="no-referrer"
-              className={`w-full h-full object-cover ${bgMeta.pos ?? 'object-center'}`}
-            />
-          </motion.div>
-        </AnimatePresence>
+            <pattern id="kangura-pattern" width="20" height="10" patternUnits="userSpaceOnUse">
+              <path d="M0 0 H20 V2 L10 9 L0 2 Z" fillOpacity="0.35" />
+              <circle cx="10" cy="3.5" r="1.1" fillOpacity="0.9" />
+            </pattern>
+            <rect width="400" height="10" fill="url(#kangura-pattern)" />
+          </svg>
 
-        {/* Responsive Contrast Scrims: Bottom-heavy on mobile, Left-heavy on desktop */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#0B1912] via-[#0D1E15]/65 to-[#0B1912]/25 lg:bg-gradient-to-r lg:from-[#0B1912]/95 lg:via-[#0F2419]/75 lg:to-[#0F2419]/25"
-          aria-hidden="true"
-        />
-        <div
-          className="hidden lg:block pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#0B1912] via-transparent to-transparent"
-          aria-hidden="true"
-        />
+          {/* Subtle Traditional Lotus Mandala Corner Filigree */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 220 220"
+            className="pointer-events-none absolute -bottom-14 -left-14 w-56 h-56 text-[#E5B769]/[0.11] z-0"
+            fill="none"
+            stroke="currentColor"
+          >
+            <circle cx="110" cy="110" r="95" strokeWidth="1.2" strokeDasharray="4 4" />
+            <circle cx="110" cy="110" r="72" strokeWidth="1.2" />
+            <circle cx="110" cy="110" r="46" strokeWidth="1" />
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+              <path
+                key={deg}
+                d="M110 18 C122 46, 122 72, 110 92 C98 72, 98 46, 110 18 Z"
+                strokeWidth="1.1"
+                transform={`rotate(${deg} 110 110)`}
+              />
+            ))}
+          </svg>
 
-        {/* Minimal Top Utility Bar: Pure Badge + Compact Counter & Play/Pause */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-14 pt-3.5 sm:pt-5 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-sm border border-white/15 text-[10px] sm:text-xs font-semibold tracking-wider text-[#E5B769] uppercase truncate max-w-[75%]">
-            <Sparkles className="w-3 h-3 shrink-0" />
-            <span className="truncate">{currentSlide.badge}</span>
-          </span>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="font-mono text-[11px] text-[#FAF8F5]/80 tabular-nums px-1.5">
-              0{safeIndex + 1}/0{slideCount}
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              className="w-8 h-8 sm:w-auto sm:h-8 sm:px-2.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/15 text-[#FAF8F5] text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 backdrop-blur-sm transition-colors cursor-pointer"
-              aria-label={isPaused ? slider.play : slider.pause}
-              title={isPaused ? slider.play : slider.pause}
+          <AnimatePresence mode="wait" custom={direction} initial={false}>
+            <motion.div
+              key={currentSlide.id}
+              custom={direction}
+              initial={{ opacity: 0.2, x: direction * 26 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0.15, x: direction * -26 }}
+              transition={{ duration: 0.34, ease: EASE_OUT }}
+              className="relative z-10 h-full grid grid-cols-1 md:grid-cols-12"
             >
-              {isPaused ? (
-                <Play className="w-3 h-3 text-[#E5B769]" />
-              ) : (
-                <Pause className="w-3 h-3 text-[#E5B769]" />
-              )}
-              <span className="hidden sm:inline">{isPaused ? slider.play : slider.pause}</span>
-            </button>
-          </div>
-        </div>
+              {/* Jharokha-Inspired Arched Photography Panel */}
+              <div className="order-1 md:order-2 md:col-span-7 h-[196px] sm:h-[250px] md:h-full p-2.5 pb-0 md:p-4 md:pl-0">
+                <div className="relative w-full h-full rounded-t-[26px] rounded-b-xl md:rounded-t-[44px] md:rounded-b-2xl overflow-hidden border border-[#E5B769]/45 bg-[#0F2419] shadow-inner">
+                  <img
+                    src={bgMeta.src}
+                    alt={currentSlide.title}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover ${bgMeta.pos ?? 'object-center'}`}
+                  />
 
-        {/* Center Main Stage */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-14 pt-14 pb-5 sm:py-8 lg:py-10 mt-auto lg:my-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end lg:items-center">
-            {/* Left Copy Block (Clean & Scannable on Mobile) */}
-            <div className="lg:col-span-7">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${currentSlide.id}-copy`}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.34, ease: EASE_OUT }}
-                >
-                  <h1 className="font-serif text-[26px] sm:text-4xl lg:text-[48px] leading-[1.14] font-semibold text-[#FAF8F5] text-balance drop-shadow-xs">
-                    {currentSlide.title}
-                  </h1>
+                  {/* Subtle warm heritage vignette along bottom edge on tablet/desktop */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none hidden sm:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0D2116]/55 to-transparent"
+                  />
 
-                  <p className="text-xs sm:text-base text-[#FAF8F5]/85 leading-relaxed mt-2.5 sm:mt-3.5 max-w-xl line-clamp-2 sm:line-clamp-none">
-                    {currentSlide.subtitle}
-                  </p>
-
-                  {/* Clean Metadata Row (Desktop & Tablet only to keep mobile hero airy) */}
-                  <div className="hidden sm:flex mt-4 flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
-                    {currentSlide.metaPoints.map((pt, i) => (
-                      <React.Fragment key={pt}>
-                        {i > 0 && (
-                          <span aria-hidden="true" className="text-white/40">
-                            ·
-                          </span>
-                        )}
-                        <span className="text-[#FAF8F5]/95">{pt}</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-
-                  {/* Primary & Secondary CTAs (Compact Side-by-Side on Mobile) */}
-                  <div className="mt-4 sm:mt-6 flex items-center gap-2.5 sm:gap-3">
-                    <button
-                      type="button"
-                      onClick={handlePrimaryAction}
-                      className="min-h-[44px] sm:min-h-[48px] px-4 sm:px-7 rounded-xl bg-[#E5B769] hover:bg-[#D4A24E] active:scale-[0.98] text-[#10241A] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-lg cursor-pointer whitespace-nowrap"
-                    >
-                      <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                      <span>{currentSlide.primaryCta}</span>
-                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleSecondaryAction}
-                      className="min-h-[44px] sm:min-h-[48px] px-3.5 sm:px-5 rounded-xl bg-white/12 hover:bg-white/22 border border-white/25 text-[#FAF8F5] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 backdrop-blur-sm transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <Box className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E5B769] shrink-0" />
-                      <span>{currentSlide.secondaryCta}</span>
-                    </button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Desktop Floating Featured Product Spotlight Card (lg+) */}
-            <div className="hidden lg:block lg:col-span-5">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${featuredProduct.id}-spotlight-desktop`}
-                  initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                  transition={{ duration: 0.34, ease: EASE_OUT }}
-                  className="bg-[#FAF8F5]/95 backdrop-blur-md text-[#1E293B] rounded-2xl border border-white/30 shadow-2xl p-4 max-w-md ml-auto"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="text-[10px] font-bold tracking-wider uppercase text-[#1B3B2B]">
-                      {slider.featuredSpotlight}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[#B91C1C] text-white text-[10px] font-bold tabular-nums">
-                      -{featuredProduct.discountPercent}%
-                    </span>
-                  </div>
-
-                  <div className="flex gap-3.5 items-center">
+                  {/* Discreet Single-Line Featured Item Chip on Tablet/Desktop Only */}
+                  <div className="hidden sm:flex items-center gap-2.5 absolute bottom-3.5 right-3.5 bg-[#FFFDF8]/95 backdrop-blur-md text-[#1E293B] pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg border border-[#D4A44D]/60 max-w-[300px]">
                     <button
                       type="button"
                       onClick={() => onInspectProduct(featuredProduct, false)}
-                      className="w-24 h-24 rounded-xl overflow-hidden bg-[#F3EFE8] shrink-0 border border-[#E6DFD3] cursor-pointer group"
-                      aria-label={featuredCopy.name}
+                      className="min-w-0 text-left cursor-pointer group"
                     >
-                      <img
-                        src={featuredProduct.image}
-                        alt={featuredCopy.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                      <span className="block text-xs font-semibold text-[#1E293B] group-hover:text-[#1B3B2B] truncate">
+                        {featuredCopy.name}
+                      </span>
                     </button>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-semibold text-[#C88A2E] tracking-wide truncate">
-                        {featuredCopy.microHeader} · {featuredProduct.weight}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => onInspectProduct(featuredProduct, false)}
-                        className="text-left cursor-pointer"
-                      >
-                        <h2 className="font-serif text-lg font-semibold text-[#1E293B] hover:text-[#1B3B2B] leading-snug line-clamp-1 mt-0.5">
-                          {featuredCopy.name}
-                        </h2>
-                      </button>
-
-                      <div className="flex items-center gap-1 mt-1">
-                        <Star className="w-3.5 h-3.5 fill-[#C88A2E] text-[#C88A2E]" />
-                        <span className="text-xs font-bold tabular-nums">
-                          {featuredProduct.rating.toFixed(1)}
-                        </span>
-                        <span className="text-[11px] text-[#64748B] tabular-nums">
-                          ({featuredProduct.reviewCount})
-                        </span>
-                      </div>
-
-                      <div className="flex items-baseline gap-2 mt-1.5 tabular-nums">
-                        <span className="text-lg font-bold text-[#1B3B2B]">
-                          ₹{featuredProduct.price}
-                        </span>
-                        <span className="text-xs text-[#94A3B8] line-through">
-                          ₹{featuredProduct.mrp}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 pt-3 border-t border-[#E6DFD3] flex items-center gap-2">
-                    {featuredQty > 0 ? (
-                      <div className="flex-1 min-h-[40px] flex items-center justify-between rounded-xl border border-[#1B3B2B] bg-white px-1.5">
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQty(featuredProduct.id, -1)}
-                          className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-[#1B3B2B] hover:bg-[#EFEAE0] rounded-lg cursor-pointer"
-                          aria-label="Decrease quantity"
-                        >
-                          <Minus className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="text-xs font-bold text-[#1B3B2B] tabular-nums">
-                          {featuredQty} · ₹{featuredProduct.price * featuredQty}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQty(featuredProduct.id, 1)}
-                          className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-[#1B3B2B] hover:bg-[#EFEAE0] rounded-lg cursor-pointer"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onAddToCart(featuredProduct)}
-                        className="flex-1 min-h-[40px] px-4 rounded-xl bg-[#1B3B2B] hover:bg-[#142D20] text-[#FAF8F5] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>{slider.quickAdd}</span>
-                      </button>
-                    )}
-
+                    <span className="text-xs font-bold text-[#1B3B2B] tabular-nums shrink-0">
+                      ₹{featuredProduct.price}
+                    </span>
                     <button
                       type="button"
-                      onClick={() => onInspectProduct(featuredProduct, true)}
-                      className="min-h-[40px] px-3 rounded-xl border border-[#1B3B2B]/25 bg-white hover:bg-[#EFEAE0] text-[#1B3B2B] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                      onClick={() =>
+                        featuredQty > 0
+                          ? onUpdateQty(featuredProduct.id, 1)
+                          : onAddToCart(featuredProduct)
+                      }
+                      className="w-7 h-7 rounded-full bg-[#1B3B2B] hover:bg-[#13291E] text-[#FAF8F5] inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                      aria-label={`${slider.quickAdd} ${featuredCopy.name}`}
+                      title={slider.quickAdd}
                     >
-                      <Box className="w-3.5 h-3.5 text-[#C88A2E]" />
-                      <span>{slider.inspect3D}</span>
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+                </div>
+              </div>
+
+              {/* Fixed-Height Traditional Indian Copy Panel (Locks Mobile Card Height!) */}
+              <div className="order-2 md:order-1 md:col-span-5 h-[236px] sm:h-[240px] md:h-full flex flex-col justify-between px-5 py-4 sm:px-8 sm:py-6 lg:px-10 lg:py-9">
+                <div className="min-w-0">
+                  {/* Traditional Lotus-Tilak Brass Motif + Kicker */}
+                  <div className="flex items-center gap-2.5">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 14"
+                      className="w-5 h-3 text-[#E5B769] shrink-0"
+                      fill="currentColor"
+                    >
+                      <path d="M12 1 C14 4.5, 14 7.5, 12 11 C10 7.5, 10 4.5, 12 1 Z" />
+                      <path d="M12 11 C15.5 7, 19.5 6.5, 22 9 C18.5 11.5, 15 12, 12 11 Z" fillOpacity="0.8" />
+                      <path d="M12 11 C8.5 7, 4.5 6.5, 2 9 C5.5 11.5, 9 12, 12 11 Z" fillOpacity="0.8" />
+                      <rect x="0" y="12.5" width="24" height="1" rx="0.5" fillOpacity="0.55" />
+                    </svg>
+                    <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#E5B769] truncate">
+                      {currentSlide.badge}
+                    </p>
+                  </div>
+
+                  <h1 className="font-serif text-[22px] sm:text-[28px] lg:text-[38px] leading-[1.16] font-semibold text-[#FFFDF7] mt-2 line-clamp-2 text-balance">
+                    {currentSlide.title}
+                  </h1>
+
+                  <p className="text-[13px] sm:text-sm lg:text-[15px] text-[#FAF8F5]/82 leading-snug sm:leading-relaxed mt-2 line-clamp-2 max-w-sm">
+                    {currentSlide.subtitle}
+                  </p>
+                </div>
+
+                {/* Action Buttons Pinned Consistently at Bottom */}
+                <div className="pt-2 flex items-center gap-2.5 flex-nowrap">
+                  <button
+                    type="button"
+                    onClick={handlePrimaryAction}
+                    className="min-h-[44px] sm:min-h-[46px] px-4 sm:px-6 rounded-xl bg-[#E5B769] hover:bg-[#D4A24E] active:scale-[0.98] text-[#10241A] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                  >
+                    <ShoppingBag className="w-4 h-4 shrink-0" />
+                    <span>{currentSlide.primaryCta}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleSecondaryAction}
+                    className="min-h-[44px] sm:min-h-[46px] px-3.5 sm:px-4 rounded-xl border border-[#E5B769]/45 bg-[#1B3E2B]/70 hover:bg-[#1E4731] text-[#FAF8F5] text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {currentSlide.secondaryCta}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Left / Right Edge Arrows (Tablet & Desktop) */}
-        <button
-          type="button"
-          onClick={goPrev}
-          aria-label="Previous slide"
-          className="hidden md:inline-flex absolute left-3 lg:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 text-white items-center justify-center backdrop-blur-sm transition-all cursor-pointer active:scale-95"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <button
-          type="button"
-          onClick={goNext}
-          aria-label="Next slide"
-          className="hidden md:inline-flex absolute right-3 lg:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 text-white items-center justify-center backdrop-blur-sm transition-all cursor-pointer active:scale-95"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
-
-        {/* Bottom Indicators: Clean Progress Pills on Mobile, Thumbnail Strip on Tablet/Desktop */}
-        <div className="relative z-10 bg-gradient-to-t from-[#0B1912]/90 to-transparent sm:border-t sm:border-white/10 sm:bg-black/35 sm:backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-            {/* Mobile Sleek Progress Pill Indicators (Zero Text Clutter!) */}
-            <div
-              className="flex sm:hidden items-center gap-2"
-              role="tablist"
-              aria-label="Hero slides"
-            >
-              {slides.map((slide, idx) => {
-                const isActive = idx === safeIndex;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={slide.shortTab}
-                    onClick={() => setActiveIndex(idx)}
-                    className="flex-1 py-2 cursor-pointer touch-manipulation"
-                  >
-                    <span className="block h-1.5 w-full rounded-full bg-white/25 overflow-hidden">
-                      {isActive ? (
-                        <motion.span
-                          key={`${slide.id}-m-${isPaused ? 'p' : 'r'}`}
-                          initial={{ width: '0%' }}
-                          animate={{ width: isPaused ? '45%' : '100%' }}
-                          transition={{
-                            duration: isPaused ? 0.2 : AUTOPLAY_MS / 1000,
-                            ease: 'linear',
-                          }}
-                          className="block h-full rounded-full bg-[#E5B769]"
-                        />
-                      ) : (
-                        <span className="block h-full w-0" />
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Tablet & Desktop 4-Card Thumbnail Strip */}
-            <div
-              className="hidden sm:grid grid-cols-4 gap-3"
-              role="tablist"
-              aria-label="Hero showcase slides"
-            >
-              {slides.map((slide, idx) => {
-                const isActive = idx === safeIndex;
-                const thumb = SLIDE_IMAGES[slide.id]?.src ?? HOME_HERO_IMAGE;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`group relative rounded-xl overflow-hidden text-left transition-all cursor-pointer border ${
-                      isActive
-                        ? 'bg-white/15 border-[#E5B769]/80 shadow-sm'
-                        : 'bg-white/5 border-white/10 hover:bg-white/10 opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    <div className="h-[3px] w-full bg-white/15 overflow-hidden">
-                      {isActive ? (
-                        <motion.div
-                          key={`${slide.id}-${isPaused ? 'paused' : 'run'}-${isHovered ? 'hov' : 'go'}`}
-                          initial={{ width: '0%' }}
-                          animate={{ width: isPaused || isHovered ? '45%' : '100%' }}
-                          transition={{
-                            duration: isPaused || isHovered ? 0.2 : AUTOPLAY_MS / 1000,
-                            ease: 'linear',
-                          }}
-                          className="h-full bg-[#E5B769]"
-                        />
-                      ) : (
-                        <div className="h-full w-0" />
-                      )}
-                    </div>
-
-                    <div className="p-2.5 flex items-center gap-2.5">
-                      <img
-                        src={thumb}
-                        alt={slide.shortTab}
-                        referrerPolicy="no-referrer"
-                        className="w-11 h-8 rounded-md object-cover shrink-0 border border-white/15"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <span className="block font-mono text-[10px] text-[#E5B769] leading-none">
-                          0{idx + 1}
-                        </span>
-                        <span
-                          className={`block text-xs leading-snug truncate mt-0.5 ${
-                            isActive ? 'font-semibold text-white' : 'font-medium text-white/80'
-                          }`}
-                        >
-                          {slide.shortTab}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Compact Docked Featured Product Bar (Keeps Hero Image Uncluttered!) */}
-      <div className="lg:hidden bg-[#153123] border-t border-white/10 px-4 py-2.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        {/* Traditional Brass-Trimmed Navigation Controls Below Card */}
+        <div className="mt-3 flex items-center justify-between sm:justify-center gap-4 px-1">
           <button
             type="button"
-            onClick={() => onInspectProduct(featuredProduct, false)}
-            className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="w-9 h-9 rounded-full border border-[#D4C3A3] bg-[#FFFDF8] hover:bg-[#163322] hover:text-[#FFFDF8] hover:border-[#163322] text-[#1E293B] inline-flex items-center justify-center transition-colors cursor-pointer active:scale-95"
           >
-            <img
-              src={featuredProduct.image}
-              alt={featuredCopy.name}
-              referrerPolicy="no-referrer"
-              className="w-11 h-11 rounded-lg object-cover shrink-0 border border-white/15 bg-[#F3EFE8]"
-            />
-            <div className="min-w-0">
-              <span className="block text-[10px] font-semibold tracking-wide text-[#E5B769] truncate">
-                {slider.featuredSpotlight} · {featuredProduct.weight}
-              </span>
-              <p className="font-serif text-sm font-semibold text-[#FAF8F5] truncate">
-                {featuredCopy.name}
-              </p>
-              <div className="flex items-baseline gap-1.5 text-xs tabular-nums">
-                <span className="font-bold text-white">₹{featuredProduct.price}</span>
-                <span className="text-[11px] text-white/55 line-through">
-                  ₹{featuredProduct.mrp}
-                </span>
-              </div>
-            </div>
+            <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
+            {slides.map((slide, idx) => {
+              const isActive = idx === safeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={slide.shortTab}
+                  onClick={() => goToIndex(idx)}
+                  className="py-2 px-0.5 cursor-pointer touch-manipulation"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full overflow-hidden transition-all duration-300 ${
+                      isActive ? 'w-9 bg-[#DDD0B8]' : 'w-2 bg-[#D4C3A3] hover:bg-[#B39B70]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        key={`${slide.id}-${isPaused ? 'p' : 'r'}-${isHovered ? 'h' : 'g'}`}
+                        initial={{ width: '0%' }}
+                        animate={{ width: isPaused || isHovered ? '45%' : '100%' }}
+                        transition={{
+                          duration: isPaused || isHovered ? 0.2 : AUTOPLAY_MS / 1000,
+                          ease: 'linear',
+                        }}
+                        className="block h-full rounded-full bg-[#163322]"
+                      />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => onInspectProduct(featuredProduct, true)}
-              className="w-10 h-10 rounded-xl border border-white/20 bg-white/10 text-[#E5B769] inline-flex items-center justify-center cursor-pointer active:scale-95"
-              aria-label={slider.inspect3D}
-              title={slider.inspect3D}
+              onClick={goNext}
+              aria-label="Next slide"
+              className="w-9 h-9 rounded-full border border-[#D4C3A3] bg-[#FFFDF8] hover:bg-[#163322] hover:text-[#FFFDF8] hover:border-[#163322] text-[#1E293B] inline-flex items-center justify-center transition-colors cursor-pointer active:scale-95"
             >
-              <Box className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" />
             </button>
 
-            {featuredQty > 0 ? (
-              <div className="h-10 inline-flex items-center rounded-xl bg-[#FAF8F5] text-[#1B3B2B] px-1">
-                <button
-                  type="button"
-                  onClick={() => onUpdateQty(featuredProduct.id, -1)}
-                  className="w-8 h-8 inline-flex items-center justify-center cursor-pointer"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="w-5 text-center text-xs font-bold tabular-nums">
-                  {featuredQty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onUpdateQty(featuredProduct.id, 1)}
-                  className="w-8 h-8 inline-flex items-center justify-center cursor-pointer"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onAddToCart(featuredProduct)}
-                className="h-10 px-3.5 rounded-xl bg-[#E5B769] hover:bg-[#D4A24E] active:scale-95 text-[#10241A] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>{t.card.add}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? slider.play : slider.pause}
+              title={isPaused ? slider.play : slider.pause}
+              className="w-9 h-9 rounded-full border border-[#D4C3A3] bg-[#FFFDF8] hover:bg-[#EFEAE0] text-[#64748B] inline-flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            </button>
           </div>
         </div>
       </div>

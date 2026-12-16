@@ -8,7 +8,6 @@ import {
   Menu,
   MessageCircle,
   Search,
-  ShieldCheck,
   ShoppingBag,
   Store,
   User,
@@ -67,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'home', label: t.nav.home },
     { id: 'shop', label: t.nav.shop },
     { id: 'story', label: t.nav.story },
-    { id: 'purity', label: t.nav.purity },
+    { id: 'profile', label: t.nav.profile },
     { id: 'contact', label: t.nav.contact },
   ];
 
@@ -77,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const mobileTabs: Array<{
-    id: 'home' | 'shop' | 'purity' | 'bag';
+    id: 'home' | 'shop' | 'profile' | 'bag';
     label: string;
     icon: React.FC<{ className?: string }>;
     isActive: boolean;
@@ -98,11 +97,11 @@ export const Header: React.FC<HeaderProps> = ({
       onClick: () => handleNavClick('shop'),
     },
     {
-      id: 'purity',
-      label: t.nav.purity,
-      icon: ShieldCheck,
-      isActive: !cartOpen && activeSection === 'purity',
-      onClick: () => handleNavClick('purity'),
+      id: 'profile',
+      label: t.nav.profile,
+      icon: User,
+      isActive: !cartOpen && (activeSection === 'profile' || activeSection === 'privacy'),
+      onClick: () => handleNavClick('profile'),
     },
     {
       id: 'bag',
@@ -138,7 +137,9 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Main navigation"
           >
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive =
+                activeSection === item.id ||
+                (item.id === 'profile' && activeSection === 'privacy');
               return (
                 <button
                   key={item.id}

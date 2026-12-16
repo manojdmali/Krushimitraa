@@ -55,8 +55,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 }) => {
   const { t, getCategoryLabel, formatText } = useLanguage();
 
-  const filterContent = (
-    <div className="space-y-7">
+  const renderFilterSections = (isMobileLayout: boolean) => (
+    <div className={isMobileLayout ? 'space-y-6' : 'space-y-7'}>
       {/* Category Filter */}
       <div>
         <div className="flex items-center justify-between mb-3">
@@ -74,7 +74,12 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             </button>
           )}
         </div>
-        <div className="space-y-1" role="radiogroup" aria-label={t.shop.categoryLabel}>
+
+        <div
+          className={isMobileLayout ? 'grid grid-cols-2 gap-2' : 'space-y-1'}
+          role="radiogroup"
+          aria-label={t.shop.categoryLabel}
+        >
           {CATEGORY_OPTIONS.map((cat) => {
             const active = selectedCategory === cat;
             return (
@@ -84,16 +89,22 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onSelectCategory(cat)}
-                className={`w-full min-h-[42px] px-3 py-2 rounded-lg text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                className={`${
+                  isMobileLayout
+                    ? 'min-h-[44px] px-3 py-2 rounded-xl text-xs border'
+                    : 'w-full min-h-[42px] px-3 py-2 rounded-lg text-sm'
+                } flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#1B3B2B] text-[#FAF8F5] font-semibold'
-                    : 'text-[#334155] hover:bg-[#EFEAE0]'
+                    ? 'bg-[#1B3B2B] text-[#FAF8F5] border-[#1B3B2B] font-semibold'
+                    : isMobileLayout
+                      ? 'bg-white text-[#334155] border-[#E6DFD3] hover:bg-[#EFEAE0]'
+                      : 'text-[#334155] hover:bg-[#EFEAE0]'
                 }`}
               >
                 <span className="truncate text-left">{getCategoryLabel(cat)}</span>
                 <span
-                  className={`text-xs tabular-nums shrink-0 ${
-                    active ? 'text-[#FAF8F5]/80' : 'text-[#64748B]'
+                  className={`text-[11px] tabular-nums shrink-0 ${
+                    active ? 'text-[#E5B769]' : 'text-[#64748B]'
                   }`}
                 >
                   {categoryCounts[cat] ?? 0}
@@ -104,7 +115,6 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </div>
 
-      {/* Hairline divider */}
       <div className="h-px bg-[#E6DFD3]" />
 
       {/* Price Range Filter */}
@@ -112,35 +122,58 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         <h3 className="font-serif text-base font-semibold text-[#1E293B] mb-3">
           {t.shop.priceRangeLabel}
         </h3>
-        <div className="space-y-1.5" role="radiogroup" aria-label={t.shop.priceRangeLabel}>
-          {PRICE_KEYS.map((key) => {
-            const active = selectedPrice === key;
-            return (
-              <label
-                key={key}
-                className="min-h-[38px] flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-[#EFEAE0]/70 cursor-pointer transition-colors"
-              >
-                <input
-                  type="radio"
-                  name="price-range"
-                  checked={active}
-                  onChange={() => onSelectPrice(key)}
-                  className="w-4 h-4 accent-[#1B3B2B] cursor-pointer"
-                />
-                <span
-                  className={`text-sm tabular-nums ${
-                    active ? 'font-semibold text-[#1B3B2B]' : 'text-[#334155]'
+        {isMobileLayout ? (
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t.shop.priceRangeLabel}>
+            {PRICE_KEYS.map((key) => {
+              const active = selectedPrice === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onSelectPrice(key)}
+                  className={`min-h-[42px] px-3 rounded-xl text-xs font-medium border text-left transition-colors cursor-pointer tabular-nums ${
+                    active
+                      ? 'bg-[#1B3B2B] text-[#FAF8F5] border-[#1B3B2B] font-semibold'
+                      : 'bg-white text-[#334155] border-[#E6DFD3] hover:bg-[#EFEAE0]'
                   }`}
                 >
                   {t.shop.priceOptions[key]}
-                </span>
-              </label>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="space-y-1.5" role="radiogroup" aria-label={t.shop.priceRangeLabel}>
+            {PRICE_KEYS.map((key) => {
+              const active = selectedPrice === key;
+              return (
+                <label
+                  key={key}
+                  className="min-h-[38px] flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-[#EFEAE0]/70 cursor-pointer transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="price-range"
+                    checked={active}
+                    onChange={() => onSelectPrice(key)}
+                    className="w-4 h-4 accent-[#1B3B2B] cursor-pointer"
+                  />
+                  <span
+                    className={`text-sm tabular-nums ${
+                      active ? 'font-semibold text-[#1B3B2B]' : 'text-[#334155]'
+                    }`}
+                  >
+                    {t.shop.priceOptions[key]}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Hairline divider */}
       <div className="h-px bg-[#E6DFD3]" />
 
       {/* Avg. Customer Review Filter */}
@@ -159,7 +192,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             </button>
           )}
         </div>
-        <div className="space-y-1.5">
+        <div className={isMobileLayout ? 'grid grid-cols-3 gap-2' : 'space-y-1.5'}>
           {RATING_MINS.map((min) => {
             const active = minRating === min;
             return (
@@ -167,24 +200,44 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 key={min}
                 type="button"
                 onClick={() => onSelectMinRating(active ? 0 : min)}
-                className={`w-full min-h-[40px] px-2.5 py-1.5 rounded-lg flex items-center justify-between text-sm transition-colors cursor-pointer ${
+                className={`${
+                  isMobileLayout
+                    ? 'min-h-[42px] px-2.5 rounded-xl border justify-center'
+                    : 'w-full min-h-[40px] px-2.5 py-1.5 rounded-lg justify-between'
+                } flex items-center text-sm transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#EFEAE0] text-[#1B3B2B] font-semibold'
-                    : 'text-[#334155] hover:bg-[#EFEAE0]/60'
+                    ? isMobileLayout
+                      ? 'bg-[#1B3B2B] text-[#FAF8F5] border-[#1B3B2B] font-semibold'
+                      : 'bg-[#EFEAE0] text-[#1B3B2B] font-semibold'
+                    : isMobileLayout
+                      ? 'bg-white text-[#334155] border-[#E6DFD3]'
+                      : 'text-[#334155] hover:bg-[#EFEAE0]/60'
                 }`}
               >
                 <span className="inline-flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star
-                      key={idx}
-                      className={`w-3.5 h-3.5 ${
-                        idx < min ? 'fill-[#C88A2E] text-[#C88A2E]' : 'text-[#CBD5E1]'
-                      }`}
-                    />
-                  ))}
-                  <span className="ml-1.5 text-xs font-medium">{t.shop.andUp}</span>
+                  {isMobileLayout ? (
+                    <>
+                      <span className="text-xs font-bold tabular-nums">{min}</span>
+                      <Star className="w-3.5 h-3.5 fill-[#C88A2E] text-[#C88A2E]" />
+                      <span className="text-[11px]">{t.shop.andUp}</span>
+                    </>
+                  ) : (
+                    <>
+                      {Array.from({ length: 5 }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className={`w-3.5 h-3.5 ${
+                            idx < min ? 'fill-[#C88A2E] text-[#C88A2E]' : 'text-[#CBD5E1]'
+                          }`}
+                        />
+                      ))}
+                      <span className="ml-1.5 text-xs font-medium">{t.shop.andUp}</span>
+                    </>
+                  )}
                 </span>
-                {active && <span className="text-[11px] text-[#1B3B2B]">{t.shop.active}</span>}
+                {!isMobileLayout && active && (
+                  <span className="text-[11px] text-[#1B3B2B]">{t.shop.active}</span>
+                )}
               </button>
             );
           })}
@@ -202,12 +255,12 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0" aria-label={t.shop.filterProducts}>
-        <div className="sticky top-24 bg-white border border-[#E6DFD3] rounded-xl p-5">
+        <div className="sticky top-24 bg-white border border-[#E6DFD3] rounded-xl p-5 shadow-2xs">
           <div className="flex items-center gap-2 pb-4 mb-5 border-b border-[#E6DFD3]">
             <SlidersHorizontal className="w-4 h-4 text-[#1B3B2B]" />
             <span className="text-sm font-semibold text-[#1E293B]">{t.shop.refineHarvest}</span>
           </div>
-          {filterContent}
+          {renderFilterSections(false)}
         </div>
       </aside>
 
@@ -240,7 +293,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="overflow-y-auto px-5 py-5 flex-1">{filterContent}</div>
+            <div className="overflow-y-auto px-5 py-5 flex-1">{renderFilterSections(true)}</div>
             <div className="p-4 bg-white border-t border-[#E6DFD3] flex items-center gap-3 pb-safe">
               {hasActiveFilters && (
                 <button

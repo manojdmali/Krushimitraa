@@ -161,9 +161,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <span className="text-xs text-[#64748B] tabular-nums">({product.reviewCount})</span>
         </div>
 
-        {/* Price + Action Row (Aligned to Card Baseline) */}
-        <div className="mt-auto pt-4 flex items-center justify-between gap-3">
-          <div className="flex items-baseline gap-2 tabular-nums">
+        {/* Price + Highlighted Add to Cart CTA */}
+        <div className="mt-auto pt-4 flex items-center justify-between gap-2.5">
+          <div className="flex items-baseline gap-1.5 tabular-nums min-w-0">
             <span className="text-lg font-bold text-[#1E293B]">₹{product.price}</span>
             <span className="text-xs text-[#94A3B8] line-through">₹{product.mrp}</span>
           </div>
@@ -172,16 +172,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <button
               type="button"
               disabled
-              className="min-h-[40px] px-4 rounded-lg bg-[#E2E8F0] text-[#64748B] text-xs font-semibold cursor-not-allowed whitespace-nowrap shrink-0"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[#E2E8F0] text-[#64748B] text-xs font-semibold cursor-not-allowed whitespace-nowrap shrink-0"
             >
               {t.card.soldOut}
             </button>
           ) : cartQuantity > 0 ? (
-            <div className="inline-flex items-center rounded-lg border border-[#1B3B2B] bg-[#FAF8F5] overflow-hidden">
+            <div className="inline-flex items-center rounded-xl border-2 border-[#1B3B2B] bg-[#FAF8F5] overflow-hidden shadow-2xs shrink-0">
               <button
                 type="button"
                 onClick={() => onUpdateQty(product.id, -1)}
-                className="min-w-[36px] min-h-[38px] inline-flex items-center justify-center text-[#1B3B2B] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                className="min-w-[34px] min-h-[38px] inline-flex items-center justify-center text-[#1B3B2B] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
                 aria-label="Decrease quantity"
               >
                 <Minus className="w-3.5 h-3.5" />
@@ -192,7 +192,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <button
                 type="button"
                 onClick={() => onUpdateQty(product.id, 1)}
-                className="min-w-[36px] min-h-[38px] inline-flex items-center justify-center text-[#1B3B2B] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                className="min-w-[34px] min-h-[38px] inline-flex items-center justify-center text-[#1B3B2B] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
                 aria-label="Increase quantity"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -202,9 +202,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <button
               type="button"
               onClick={() => onAddToCart(product)}
-              className="min-h-[40px] px-4 rounded-lg bg-[#1B3B2B] hover:bg-[#142D20] active:scale-[0.98] text-[#FAF8F5] text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[42px] px-3.5 sm:px-4 rounded-xl bg-[#E5B769] hover:bg-[#D4A24E] hover:-translate-y-0.5 active:scale-[0.97] text-[#10241A] border border-[#C88A2E]/60 shadow-[0_4px_14px_-2px_rgba(200,138,46,0.45)] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span>{t.card.add}</span>
             </button>
           )}

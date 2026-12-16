@@ -51,7 +51,7 @@ export const Product3DViewer: React.FC<Product3DViewerProps> = ({
   const [explodeAmount, setExplodeAmount] = useState(0);
   const [autoSpin, setAutoSpin] = useState(true);
   const [lighting, setLighting] = useState<LightingPreset>('morning');
-  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [dockCollapsed, setDockCollapsed] = useState(true);
 
   // Mutable refs so React UI updates never tear down the WebGL renderer
   const explodeTargetRef = useRef(0);

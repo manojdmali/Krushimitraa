@@ -23,7 +23,7 @@ import {
 import { isFarmerCategory, PRODUCTS } from './data/products';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
-import { BotanicalBackdrop } from './components/KrushimitraaLogo';
+import { BotanicalBackdrop, TraditionalCatalogBackdrop } from './components/KrushimitraaLogo';
 import { CATEGORY_OPTIONS, FilterSidebar } from './components/FilterSidebar';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
@@ -35,6 +35,11 @@ import {
   StoryAndCultureSection,
 } from './components/HeritageSections';
 import { Footer, LoginModal, WhatsAppConcierge } from './components/ConciergeAndModals';
+import {
+  MemberProfile,
+  PrivacyPolicySection,
+  ProfileSection,
+} from './components/ProfileAndPrivacy';
 import { useLanguage } from './i18n/LanguageContext';
 
 function matchesPriceRange(price: number, range: PriceRangeKey): boolean {
@@ -105,9 +110,19 @@ export default function App() {
     }
   });
 
-  const [userEmail, setUserEmail] = useState<string | null>(() => {
+  const [memberProfile, setMemberProfile] = useState<MemberProfile | null>(() => {
     try {
-      return localStorage.getItem('krushimitraa_member_email');
+      const savedProfile = localStorage.getItem('krushimitraa_member_v1');
+      if (savedProfile) return JSON.parse(savedProfile) as MemberProfile;
+      const legacyEmail = localStorage.getItem('krushimitraa_member_email');
+      if (legacyEmail) {
+        return {
+          name: legacyEmail.split('@')[0] || legacyEmail,
+          contact: legacyEmail,
+          role: 'customer',
+        };
+      }
+      return null;
     } catch {
       return null;
     }
@@ -134,12 +149,17 @@ export default function App() {
 
   useEffect(() => {
     try {
-      if (userEmail) localStorage.setItem('krushimitraa_member_email', userEmail);
-      else localStorage.removeItem('krushimitraa_member_email');
+      if (memberProfile) {
+        localStorage.setItem('krushimitraa_member_v1', JSON.stringify(memberProfile));
+        localStorage.setItem('krushimitraa_member_email', memberProfile.contact);
+      } else {
+        localStorage.removeItem('krushimitraa_member_v1');
+        localStorage.removeItem('krushimitraa_member_email');
+      }
     } catch {
       // ignore
     }
-  }, [userEmail]);
+  }, [memberProfile]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -354,8 +374,8 @@ export default function App() {
           setWhatsAppProduct(null);
           setWhatsAppOpen(true);
         }}
-        onOpenLogin={() => setLoginOpen(true)}
-        userEmail={userEmail}
+        onOpenLogin={() => navigateTo('profile')}
+        userEmail={memberProfile?.name ?? memberProfile?.contact ?? null}
       />
 
       <main className="flex-1">
@@ -388,6 +408,20 @@ export default function App() {
                 }
                 onGoToShop={() => openShopWithCategory('All Products')}
               />
+            ) : activeSection === 'profile' ? (
+              <ProfileSection
+                member={memberProfile}
+                wishlistCount={wishlist.length}
+                cartCount={totalCartItems}
+                onSignIn={setMemberProfile}
+                onSignOut={() => setMemberProfile(null)}
+                onOpenShop={() => openShopWithCategory('All Products')}
+                onOpenBag={() => setCartOpen(true)}
+                onOpenPurity={() => navigateTo('purity')}
+                onOpenPrivacy={() => navigateTo('privacy')}
+              />
+            ) : activeSection === 'privacy' ? (
+              <PrivacyPolicySection onBack={() => navigateTo('profile')} />
             ) : activeSection === 'story' ? (
               <StoryAndCultureSection
                 onGoToShop={openShopWithCategory}
@@ -410,7 +444,7 @@ export default function App() {
                 {/* Compact Conversion-Focused Shop Header */}
                 <section className="relative overflow-hidden bg-[#FAF8F5] border-b border-[#E6DFD3]">
                   <BotanicalBackdrop className="opacity-70" />
-                  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-4">
+                  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-4">
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                       <div>
                         <span className="text-xs font-semibold tracking-wider text-[#C88A2E] uppercase">
@@ -430,8 +464,8 @@ export default function App() {
                         </p>
                       </div>
 
-                      {/* Segment Switcher: All | Organic Kitchen | Farmer Inputs */}
-                      <div className="inline-flex items-center p-1 rounded-xl bg-white border border-[#E2D9C8] self-start md:self-auto">
+                      {/* Segment Switcher: Grid on mobile (no horizontal scroll), inline on desktop */}
+                      <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E2D9C8] w-full md:w-auto">
                         {(
                           [
                             { id: 'all', label: t.shop.segmentAll },
@@ -445,23 +479,23 @@ export default function App() {
                               key={seg.id}
                               type="button"
                               onClick={() => handleSelectSegment(seg.id)}
-                              className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                              className={`min-h-[38px] px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap min-w-0 ${
                                 active
                                   ? 'bg-[#1B3B2B] text-[#FAF8F5]'
                                   : 'text-[#475569] hover:text-[#1B3B2B]'
                               }`}
                             >
-                              {seg.icon && <Sprout className="w-3.5 h-3.5" />}
-                              <span>{seg.label}</span>
+                              {seg.icon && <Sprout className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />}
+                              <span className="truncate">{seg.label}</span>
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Quick Horizontal Interactive Category Filter Buttons */}
+                    {/* Wrapped Category Filter Tabs on Tablet/Desktop (Mobile uses tidy Filter Drawer + Dropdowns — ZERO horizontal scroll) */}
                     <div
-                      className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
+                      className="hidden md:flex md:flex-wrap items-center gap-1.5 pt-1"
                       role="tablist"
                       aria-label={t.shop.categoryLabel}
                     >
@@ -518,63 +552,61 @@ export default function App() {
                       </span>
                     </div>
 
-                    {/* Controls Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setDesktopSidebarOpen((v) => !v)}
-                          className="hidden lg:inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] hover:bg-[#EFEAE0] text-xs font-semibold text-[#1E293B] transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          {desktopSidebarOpen ? (
-                            <PanelLeftClose className="w-4 h-4 text-[#1B3B2B]" />
-                          ) : (
-                            <PanelLeftOpen className="w-4 h-4 text-[#1B3B2B]" />
-                          )}
-                          <span>
-                            {desktopSidebarOpen ? t.shop.hideFilters : t.shop.showFilters}
+                    {/* Clean Mobile & Desktop Controls Bar (No horizontal overflow) */}
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setDesktopSidebarOpen((v) => !v)}
+                        className="hidden lg:inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] hover:bg-[#EFEAE0] text-xs font-semibold text-[#1E293B] transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {desktopSidebarOpen ? (
+                          <PanelLeftClose className="w-4 h-4 text-[#1B3B2B]" />
+                        ) : (
+                          <PanelLeftOpen className="w-4 h-4 text-[#1B3B2B]" />
+                        )}
+                        <span>
+                          {desktopSidebarOpen ? t.shop.hideFilters : t.shop.showFilters}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setMobileFiltersOpen(true)}
+                        className="lg:hidden col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl border border-[#1B3B2B] bg-[#FAF8F5] hover:bg-[#EFEAE0] text-xs font-semibold text-[#1B3B2B] cursor-pointer whitespace-nowrap"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" />
+                        <span>{t.shop.filters}</span>
+                        {activeFilterCount > 0 && (
+                          <span className="w-5 h-5 rounded-full bg-[#1B3B2B] text-[#FAF8F5] text-[10px] font-bold inline-flex items-center justify-center tabular-nums">
+                            {activeFilterCount}
                           </span>
-                        </button>
+                        )}
+                      </button>
 
-                        <button
-                          type="button"
-                          onClick={() => setMobileFiltersOpen(true)}
-                          className="lg:hidden inline-flex items-center gap-2 min-h-[42px] px-3.5 rounded-lg border border-[#1B3B2B] bg-[#FAF8F5] text-xs font-semibold text-[#1B3B2B] cursor-pointer whitespace-nowrap"
+                      <label className="min-w-0 flex-1 sm:flex-initial">
+                        <span className="sr-only">{t.shop.categoryLabel}</span>
+                        <select
+                          value={selectedCategory}
+                          onChange={(e) => handleSelectCategory(e.target.value as CategoryFilter)}
+                          className="w-full min-h-[42px] lg:min-h-[40px] px-3 rounded-xl sm:rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
                         >
-                          <SlidersHorizontal className="w-4 h-4" />
-                          <span>{t.shop.filters}</span>
-                          {activeFilterCount > 0 && (
-                            <span className="w-5 h-5 rounded-full bg-[#1B3B2B] text-[#FAF8F5] text-[10px] font-bold inline-flex items-center justify-center tabular-nums">
-                              {activeFilterCount}
-                            </span>
-                          )}
-                        </button>
+                          {CATEGORY_OPTIONS.map((cat) => (
+                            <option key={cat} value={cat}>
+                              {getCategoryLabel(cat)} ({categoryCounts[cat] ?? 0})
+                            </option>
+                          ))}
+                        </select>
+                      </label>
 
-                        <label className="inline-flex items-center">
-                          <span className="sr-only">{t.shop.categoryLabel}</span>
-                          <select
-                            value={selectedCategory}
-                            onChange={(e) => handleSelectCategory(e.target.value as CategoryFilter)}
-                            className="min-h-[42px] lg:min-h-[40px] px-3 rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer max-w-[190px] sm:max-w-none"
-                          >
-                            {CATEGORY_OPTIONS.map((cat) => (
-                              <option key={cat} value={cat}>
-                                {getCategoryLabel(cat)} ({categoryCounts[cat] ?? 0})
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <ArrowDownUp className="w-3.5 h-3.5 text-[#64748B] hidden sm:block" />
-                        <label className="inline-flex items-center gap-2 text-xs text-[#64748B]">
+                      <div className="min-w-0 flex-1 sm:flex-initial sm:ml-auto flex items-center gap-2">
+                        <ArrowDownUp className="w-3.5 h-3.5 text-[#64748B] hidden sm:block shrink-0" />
+                        <label className="w-full inline-flex items-center gap-2 text-xs text-[#64748B]">
                           <span className="hidden sm:inline whitespace-nowrap">{t.shop.sortBy}</span>
                           <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value as SortOption)}
                             aria-label={t.shop.sortBy}
-                            className="min-h-[42px] lg:min-h-[40px] px-3 rounded-lg border border-[#E2D9C8] bg-white text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
+                            className="w-full min-h-[42px] lg:min-h-[40px] px-3 rounded-xl sm:rounded-lg border border-[#E2D9C8] bg-white text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
                           >
                             <option value="featured">{t.shop.sortOptions.featured}</option>
                             <option value="price-asc">{t.shop.sortOptions['price-asc']}</option>
@@ -658,9 +690,11 @@ export default function App() {
                   </div>
                 </section>
 
-                {/* Main Catalog: Left Collapsible Sidebar + 3-Column Responsive Grid */}
-                <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8">
-                  <div className="flex items-start gap-8">
+                {/* Main Catalog: Traditional Indian Backdrop + Left Collapsible Sidebar + 3-Column Grid */}
+                <section className="relative overflow-x-clip border-b border-[#E6DFD3]">
+                  <TraditionalCatalogBackdrop />
+                  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+                    <div className="flex items-start gap-8">
                     {desktopSidebarOpen && (
                       <FilterSidebar
                         selectedCategory={selectedCategory}
@@ -739,6 +773,7 @@ export default function App() {
                         </div>
                       )}
                     </div>
+                    </div>
                   </div>
                 </section>
 
@@ -804,11 +839,17 @@ export default function App() {
       {/* Member Login Modal */}
       <LoginModal
         isOpen={loginOpen}
-        userEmail={userEmail}
+        userEmail={memberProfile?.contact ?? null}
         wishlistCount={wishlist.length}
         onClose={() => setLoginOpen(false)}
-        onSignIn={setUserEmail}
-        onSignOut={() => setUserEmail(null)}
+        onSignIn={(email) =>
+          setMemberProfile({
+            name: email.split('@')[0] || email,
+            contact: email,
+            role: 'customer',
+          })
+        }
+        onSignOut={() => setMemberProfile(null)}
       />
 
       {/* Crisp Cart Feedback Toast */}

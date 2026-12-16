@@ -172,3 +172,64 @@ export const BotanicalBackdrop: React.FC<{ className?: string }> = ({ className 
     </svg>
   </div>
 );
+
+/**
+ * Subtle Indian traditional jaali & lotus lattice backdrop for Shop product listings
+ */
+export const TraditionalCatalogBackdrop: React.FC<{ className?: string }> = ({
+  className = '',
+}) => (
+  <div
+    className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${className}`}
+    aria-hidden="true"
+  >
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          'linear-gradient(180deg, #F6EFE1 0%, #FAF7F0 45%, #F4ECE0 100%)',
+      }}
+    />
+    <svg className="absolute inset-0 w-full h-full text-[#C88A2E]/[0.08]" aria-hidden="true">
+      <defs>
+        <pattern
+          id="indian-jaali-lattice"
+          width="64"
+          height="64"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M32 4 L60 32 L32 60 L4 32 Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <circle
+            cx="32"
+            cy="32"
+            r="10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.9"
+          />
+          <path
+            d="M32 22 C35 27, 35 37, 32 42 C29 37, 29 27, 32 22 Z"
+            fill="currentColor"
+            fillOpacity="0.28"
+          />
+          <path
+            d="M22 32 C27 29, 37 29, 42 32 C37 35, 27 35, 22 32 Z"
+            fill="currentColor"
+            fillOpacity="0.28"
+          />
+          <circle cx="0" cy="0" r="3" fill="currentColor" fillOpacity="0.35" />
+          <circle cx="64" cy="0" r="3" fill="currentColor" fillOpacity="0.35" />
+          <circle cx="0" cy="64" r="3" fill="currentColor" fillOpacity="0.35" />
+          <circle cx="64" cy="64" r="3" fill="currentColor" fillOpacity="0.35" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#indian-jaali-lattice)" />
+    </svg>
+  </div>
+);
+
