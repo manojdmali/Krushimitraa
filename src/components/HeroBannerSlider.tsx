@@ -7,7 +7,7 @@ import {
   Pause,
   Play,
   Plus,
-  ShoppingBag,
+  ShoppingCart,
 } from 'lucide-react';
 import { CategoryFilter, Product } from '../types';
 import { FARMER_SUCCESS_IMAGE, HOME_HERO_IMAGE, PRODUCTS } from '../data/products';
@@ -15,7 +15,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeroBannerSliderProps {
   getCartQuantity: (productId: string) => number;
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (product: Product, sourceEl?: HTMLElement | null) => void;
   onUpdateQty: (productId: string, delta: number) => void;
   onInspectProduct: (product: Product, startIn3D: boolean) => void;
   onGoToShop: (category?: CategoryFilter, farmerSegmentOnly?: boolean) => void;
@@ -146,28 +146,8 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
       onTouchEnd={handleTouchEnd}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Traditional Indian Heritage Framed Card — Fixed Height Across All Slides */}
-        <div className="relative h-[432px] sm:h-[490px] md:h-[420px] lg:h-[450px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#132E1F] border-2 border-[#D4A44D]/60 shadow-[0_14px_36px_-14px_rgba(19,46,31,0.38)]">
-          {/* Subtle Inner Brass Hairline Frame */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-[5px] rounded-[13px] sm:rounded-[19px] border border-[#E5B769]/25 z-20"
-          />
-
-          {/* Top Traditional Indian Kangura / Brass Border Trim */}
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 right-0 w-full h-2.5 text-[#E5B769]/40 z-20"
-            preserveAspectRatio="none"
-            viewBox="0 0 400 10"
-            fill="currentColor"
-          >
-            <pattern id="kangura-pattern" width="20" height="10" patternUnits="userSpaceOnUse">
-              <path d="M0 0 H20 V2 L10 9 L0 2 Z" fillOpacity="0.35" />
-              <circle cx="10" cy="3.5" r="1.1" fillOpacity="0.9" />
-            </pattern>
-            <rect width="400" height="10" fill="url(#kangura-pattern)" />
-          </svg>
+        {/* Plain Smooth Border Card — Fixed Height Across All Slides */}
+        <div className="relative h-[432px] sm:h-[490px] md:h-[420px] lg:h-[450px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#132E1F] border border-[#E5B769]/35 shadow-[0_14px_34px_-14px_rgba(19,46,31,0.34)]">
 
           {/* Subtle Traditional Lotus Mandala Corner Filigree */}
           <svg
@@ -200,9 +180,9 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
               transition={{ duration: 0.34, ease: EASE_OUT }}
               className="relative z-10 h-full grid grid-cols-1 md:grid-cols-12"
             >
-              {/* Jharokha-Inspired Arched Photography Panel */}
+              {/* Smooth Rounded Photography Panel */}
               <div className="order-1 md:order-2 md:col-span-7 h-[196px] sm:h-[250px] md:h-full p-2.5 pb-0 md:p-4 md:pl-0">
-                <div className="relative w-full h-full rounded-t-[26px] rounded-b-xl md:rounded-t-[44px] md:rounded-b-2xl overflow-hidden border border-[#E5B769]/45 bg-[#0F2419] shadow-inner">
+                <div className="relative w-full h-full rounded-xl md:rounded-2xl overflow-hidden border border-white/15 bg-[#0F2419] shadow-inner">
                   <img
                     src={bgMeta.src}
                     alt={currentSlide.title}
@@ -217,7 +197,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                   />
 
                   {/* Discreet Single-Line Featured Item Chip on Tablet/Desktop Only */}
-                  <div className="hidden sm:flex items-center gap-2.5 absolute bottom-3.5 right-3.5 bg-[#FFFDF8]/95 backdrop-blur-md text-[#1E293B] pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg border border-[#D4A44D]/60 max-w-[300px]">
+                  <div className="hidden sm:flex items-center gap-2.5 absolute bottom-3.5 right-3.5 bg-[#FFFDF8]/95 backdrop-blur-md text-[#1E293B] pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg border border-[#E6DFD3] max-w-[300px]">
                     <button
                       type="button"
                       onClick={() => onInspectProduct(featuredProduct, false)}
@@ -232,10 +212,10 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                     </span>
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={(e) =>
                         featuredQty > 0
                           ? onUpdateQty(featuredProduct.id, 1)
-                          : onAddToCart(featuredProduct)
+                          : onAddToCart(featuredProduct, e.currentTarget)
                       }
                       className="w-7 h-7 rounded-full bg-[#1B3B2B] hover:bg-[#13291E] text-[#FAF8F5] inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                       aria-label={`${slider.quickAdd} ${featuredCopy.name}`}
@@ -284,7 +264,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                     onClick={handlePrimaryAction}
                     className="min-h-[44px] sm:min-h-[46px] px-4 sm:px-6 rounded-xl bg-[#E5B769] hover:bg-[#D4A24E] active:scale-[0.98] text-[#10241A] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-sm cursor-pointer whitespace-nowrap"
                   >
-                    <ShoppingBag className="w-4 h-4 shrink-0" />
+                    <ShoppingCart className="w-4 h-4 shrink-0" />
                     <span>{currentSlide.primaryCta}</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>

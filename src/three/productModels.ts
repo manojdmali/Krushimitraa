@@ -83,21 +83,20 @@ function createLabelTexture(product: Product, maxAnisotropy: number): THREE.Canv
   ctx.font = '500 24px sans-serif';
   ctx.fillText(product.originRegion, canvas.width / 2, 428);
 
-  // NMR Lab verified band
+  // Batch / Pack verification band
   ctx.fillStyle = '#1B3B2B';
   ctx.fillRect(190, 466, 644, 54);
   ctx.fillStyle = '#FAF8F5';
   ctx.font = '600 21px monospace';
-  ctx.fillText(
-    `LAB VERIFIED · ${product.labReport.batchCode} · ${product.weight.toUpperCase()}`,
-    canvas.width / 2,
-    501
-  );
+  const bandText = product.labReport
+    ? `BATCH · ${product.labReport.batchCode} · ${product.weight.toUpperCase()}`
+    : `${product.originTag} · ${product.weight.toUpperCase()}`;
+  ctx.fillText(bandText, canvas.width / 2, 501);
 
   // Bottom assurance line
   ctx.fillStyle = '#64748B';
   ctx.font = '500 20px sans-serif';
-  ctx.fillText('KRUSHIMITRAA.COM · DIRECT FARM HARVEST · NMR VERIFIED', canvas.width / 2, 566);
+  ctx.fillText('KRUSHIMITRAA.COM · DIRECT FARM HARVEST', canvas.width / 2, 566);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

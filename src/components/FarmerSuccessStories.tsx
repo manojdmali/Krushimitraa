@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, MapPin, Quote, ShoppingBag, Sprout } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin, Quote, ShoppingCart, Sprout } from 'lucide-react';
 import { CategoryFilter, Product } from '../types';
 import { FARMER_SUCCESS_META, PRODUCTS } from '../data/products';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface FarmerSuccessStoriesProps {
   onInspectProduct: (product: Product, startIn3D: boolean) => void;
-  onAddToCart?: (product: Product) => void;
+  onAddToCart?: (product: Product, sourceEl?: HTMLElement | null) => void;
   onShopFarmerInputs: (category?: CategoryFilter) => void;
 }
 
@@ -50,7 +50,7 @@ export const FarmerSuccessStories: React.FC<FarmerSuccessStoriesProps> = ({
             onClick={() => onShopFarmerInputs('Desi Organic Seeds')}
             className="min-h-[46px] px-5 rounded-xl bg-[#1B3B2B] hover:bg-[#142D20] text-[#FAF8F5] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer self-start lg:self-auto whitespace-nowrap shrink-0"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingCart className="w-4 h-4 text-[#E5B769]" />
             <span>{section.ctaStartOrganic}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -158,10 +158,11 @@ export const FarmerSuccessStories: React.FC<FarmerSuccessStoriesProps> = ({
                             {onAddToCart ? (
                               <button
                                 type="button"
-                                onClick={() => onAddToCart(prod)}
-                                className="min-h-[32px] px-2.5 rounded-md bg-[#1B3B2B] hover:bg-[#142D20] text-[#FAF8F5] text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                                onClick={(e) => onAddToCart(prod, e.currentTarget)}
+                                className="min-h-[34px] px-3 rounded-lg bg-[#1B3B2B] hover:bg-[#142D20] text-[#FAF8F5] text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                               >
-                                + {t.card.add}
+                                <ShoppingCart className="w-3.5 h-3.5 text-[#E5B769]" />
+                                <span>{t.card.add}</span>
                               </button>
                             ) : (
                               <button

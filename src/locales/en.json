@@ -17,7 +17,11 @@
     "concierge": "Help",
     "searchPlaceholder": "Search pure honey, spices, coconut oil, desi seeds...",
     "clear": "Clear",
-    "language": "Language"
+    "language": "Language",
+    "orders": "My Order",
+    "cropShop": "Crops",
+    "callWhatsapp": "Call / WA",
+    "languageBtn": "Lang: EN"
   },
   "categories": {
     "All Products": "All Products",
@@ -27,7 +31,8 @@
     "Traditional Oils": "Traditional Oils",
     "Desi Organic Seeds": "Desi Organic Seeds",
     "Organic Fertilizers": "Organic Fertilizers",
-    "Bio-Pesticides": "Residue-Free Bio-Pesticides"
+    "Bio-Pesticides": "Residue-Free Bio-Pesticides",
+    "Traps & Lures": "Traps & Lures"
   },
   "categorySubtitles": {
     "Wild Forest Honey": "Pure raw honey from wild forests",
@@ -36,7 +41,8 @@
     "Traditional Oils": "Pure wood-pressed & traditional coconut oil",
     "Desi Organic Seeds": "Pure non-GMO desi seeds — save every season",
     "Organic Fertilizers": "Certified organic vermicompost & Jeevamrut",
-    "Bio-Pesticides": "100% chemical-free neem & herbal sprays"
+    "Bio-Pesticides": "100% chemical-free neem & herbal sprays",
+    "Traps & Lures": "Sticky & pheromone traps — zero spray"
   },
   "home": {
     "heroTitle": "Fresh Organic Harvests From Farms",
@@ -128,7 +134,11 @@
           "shortTab": "Wild Honey & Spices",
           "title": "Fresh Organic Harvests From Farms",
           "subtitle": "Pure forest honey, Lakadong haldi & cold-pressed oils.",
-          "metaPoints": ["0% Chemicals", "Lab Tested", "Packed at Farm"],
+          "metaPoints": [
+            "0% Chemicals",
+            "Lab Tested",
+            "Packed at Farm"
+          ],
           "primaryCta": "Shop Now",
           "secondaryCta": "3D View",
           "actionType": "shop-kitchen"
@@ -140,7 +150,11 @@
           "shortTab": "Desi Seeds",
           "title": "Desi Seeds & Organic Fertilizers",
           "subtitle": "Pure desi seeds with 94%+ germination & organic compost.",
-          "metaPoints": ["94.6% Germination", "Save Every Year", "Organic Certified"],
+          "metaPoints": [
+            "94.6% Germination",
+            "Save Every Year",
+            "Organic Certified"
+          ],
           "primaryCta": "Shop Inputs",
           "secondaryCta": "View Seeds",
           "actionType": "shop-seeds"
@@ -152,7 +166,11 @@
           "shortTab": "Bio-Pesticides",
           "title": "Safe Organic Bio-Pesticides",
           "subtitle": "Pure neem oil & herbal sprays—safe for crops, soil, and bees.",
-          "metaPoints": ["Zero Wait Days", "1500 PPM Neem", "Bee Safe"],
+          "metaPoints": [
+            "Zero Wait Days",
+            "1500 PPM Neem",
+            "Bee Safe"
+          ],
           "primaryCta": "Shop Sprays",
           "secondaryCta": "Lab Reports",
           "actionType": "shop-pesticides"
@@ -164,13 +182,66 @@
           "shortTab": "Success Stories",
           "title": "Happy Farmers, Better Income",
           "subtitle": "See how farmers grew pure crops and earned higher profits.",
-          "metaPoints": ["+38% Profit", "0% Chemicals", "42+ Farms"],
+          "metaPoints": [
+            "+38% Profit",
+            "0% Chemicals",
+            "42+ Farms"
+          ],
           "primaryCta": "Read Stories",
           "secondaryCta": "Shop Compost",
           "actionType": "scroll-stories"
         }
       ]
-    }
+    },
+    "districtLabel": "Your District:",
+    "districtEtaNote": "{days} days home delivery · COD ready",
+    "voiceSearchPlaceholder": "Search: onion insects, yellow leaves...",
+    "voiceListening": "Listening... speak now",
+    "voiceUnsupported": "Voice mic unavailable here — type to search",
+    "voiceQuickTags": [
+      "Onion insects",
+      "Yellow leaves",
+      "Grape disease",
+      "Traps"
+    ],
+    "quickTilesTitle": "What does your crop need today?",
+    "quickTiles": {
+      "insects": "Insects",
+      "disease": "Disease",
+      "fertilizer": "Fertilizer",
+      "seeds": "Desi Seeds",
+      "traps": "Traps",
+      "offers": "Today Offer"
+    },
+    "shopByCropTitle": "Shop by Crop",
+    "shopByCropSub": "Tap your crop for right solution",
+    "todayOfferTitle": "Today's Offer",
+    "todayOfferBadge": "TODAY OFFER",
+    "viewAllOffers": "See All",
+    "trustCod": "COD Available",
+    "trustHomeDelivery": "Home Delivery",
+    "trustFreeAdvice": "Free Agri Expert Advice",
+    "guideKicker": "1-Minute Guide",
+    "guideTitle": "How to Use on Your Farm?",
+    "guideListenBtn": "Listen",
+    "guideStopBtn": "Stop",
+    "guideSteps": [
+      {
+        "step": "1",
+        "title": "Take 15L Clean Water",
+        "desc": "Fill your spray pump halfway with clean water first."
+      },
+      {
+        "step": "2",
+        "title": "Mix Correct Dose",
+        "desc": "Add measured bio-spray or tonic as per your acre dose."
+      },
+      {
+        "step": "3",
+        "title": "Spray Morning or Evening",
+        "desc": "Avoid hot afternoon sun for best leaf absorption and bee safety."
+      }
+    ]
   },
   "successStories": {
     "kicker": "Real Results on Indian Farms",
@@ -189,9 +260,18 @@
         "headline": "Zero Crop Rejections & 38% Higher Profit",
         "quote": "Earlier, chemical sprays damaged our soil and buyers rejected our tomatoes in lab tests. After switching to Krushimitraa Desi Seeds, Vermicompost, and 1500 PPM Neem Bio-Pesticide, our tomatoes passed 100% chemical-free checks on the very first crop.",
         "metrics": [
-          { "value": "+38%", "label": "More Net Profit" },
-          { "value": "0.0%", "label": "Chemical Residue" },
-          { "value": "₹42,000", "label": "Saved on Chemicals" }
+          {
+            "value": "+38%",
+            "label": "More Net Profit"
+          },
+          {
+            "value": "0.0%",
+            "label": "Chemical Residue"
+          },
+          {
+            "value": "₹42,000",
+            "label": "Saved on Chemicals"
+          }
         ]
       },
       {
@@ -202,9 +282,18 @@
         "headline": "Double Rate With Drought-Strong Desi Khapli Seeds",
         "quote": "With Krushimitraa Khapli wheat seeds and Jeevamrut Bio-Fertilizer, our farm handled low rain very well. Organic buyers paid double the regular mandi price—and we saved our own seeds for the next season.",
         "metrics": [
-          { "value": "2.1×", "label": "Better Crop Rate" },
-          { "value": "95%", "label": "Seed Germination" },
-          { "value": "30%", "label": "Less Water Needed" }
+          {
+            "value": "2.1×",
+            "label": "Better Crop Rate"
+          },
+          {
+            "value": "95%",
+            "label": "Seed Germination"
+          },
+          {
+            "value": "30%",
+            "label": "Less Water Needed"
+          }
         ]
       },
       {
@@ -215,9 +304,18 @@
         "headline": "Earthworms Came Back Within Two Seasons",
         "quote": "Dashparni Ark kept pests away without harming bees or earthworms in our soil. Using Krushimitraa vermicompost, our haldi reached 9% curcumin and got certified organic approval.",
         "metrics": [
-          { "value": "NPOP", "label": "Organic Certified" },
-          { "value": "+31%", "label": "Higher Haldi Yield" },
-          { "value": "100%", "label": "Bee & Soil Safe" }
+          {
+            "value": "NPOP",
+            "label": "Organic Certified"
+          },
+          {
+            "value": "+31%",
+            "label": "Higher Haldi Yield"
+          },
+          {
+            "value": "100%",
+            "label": "Bee & Soil Safe"
+          }
         ]
       }
     ]
@@ -266,13 +364,21 @@
     "noMatchesTitle": "No products match your filters",
     "noMatchesDesc": "Try changing the price filter or view all Krushimitraa products.",
     "resetAllFilters": "Reset All Filters",
-    "addedToBagToast": "Added {name} to bag"
+    "addedToBagToast": "Added {name} to bag",
+    "shopByCrop": "Shop by Crop",
+    "shopByProblem": "Shop by Problem",
+    "shopByProduct": "Shop by Product",
+    "allCrops": "All Crops",
+    "allProblems": "All Problems",
+    "todayOffersOnly": "Today's Offers"
   },
   "card": {
     "add": "Add to Cart",
     "soldOut": "Out of Stock",
     "soldOutBadge": "SOLD OUT",
-    "view3D": "3D"
+    "view3D": "3D",
+    "forCropsPrefix": "For:",
+    "farmersUsedShort": "{count} farmers"
   },
   "modal": {
     "interactive3D": "3D View",
@@ -283,7 +389,7 @@
     "inclTaxes": "Incl. all taxes",
     "elevation": "Farm Height",
     "tastingProfile": "Taste & Aroma",
-    "labVerified": "Lab Tested",
+    "labVerified": "Lab Tested (Optional)",
     "certificate": "Lab Report",
     "hide": "Hide",
     "purityStatus": "Purity Result",
@@ -293,7 +399,67 @@
     "pesticidesMetals": "Chemical Check",
     "soldOutLong": "Out of Stock — Fresh Batch Coming Soon",
     "inBag": "in Bag",
-    "addToBag": "Add to Bag"
+    "addToBag": "Add to Bag",
+    "listenBtn": "Listen",
+    "stopAudioBtn": "Stop",
+    "farmersUsedLabel": "{count} farmers used",
+    "youSaved": "You saved ₹{amount}",
+    "packSizeLabel": "Select Pack Size:",
+    "dosageCalcTitle": "Dosage Calculator",
+    "yourAreaLabel": "Your Farm Area?",
+    "acreUnit": "Acre",
+    "youWillNeed": "You will need:",
+    "addNeededQty": "Add {count} Pack(s) to Cart",
+    "deliveryCheckTitle": "Check Delivery",
+    "pincodePlaceholder": "Enter PIN (e.g. 422001)",
+    "checkBtn": "Check",
+    "deliveryAvailable": "Delivery in {days} days. COD available",
+    "deliveryInvalidPin": "Enter a valid 6-digit PIN code",
+    "dosageVisualTitle": "How to Use (Visual Guide)",
+    "whenToSprayLabel": "When to Spray",
+    "waterMixLabel": "Water Mix",
+    "repeatSprayLabel": "Repeat After",
+    "repeatDaysVal": "Repeat after {days} days",
+    "safetyWarning": "Keep away from children and farm animals",
+    "trustTitle": "Field Proof",
+    "day0Label": "Day 0 (Start)",
+    "day7Label": "Day 7 (Result)",
+    "expiryLabel": "Expiry:",
+    "noResultCta": "Not sure of result? Talk to Agri Expert Free",
+    "similarCropsTitle": "Similar Products for Same Crop",
+    "askExpertSticky": "Get Advice",
+    "addToCartSticky": "Add to Cart",
+    "dosageStrings": {
+      "mixNeem": "2–3 ml per litre (30 ml in 15L pump)",
+      "mixDashparni": "5 ml per litre (75 ml in 15L pump)",
+      "mixTrap": "Hang 8–10 traps per acre at crop height",
+      "mixTonic": "2 ml per litre spray or 500 ml/acre drip",
+      "mixCompost": "Mix 5 kg near crop root zone before watering",
+      "mixJeevamrut": "5 ml per litre spray or 1L/acre via drip",
+      "mixSeedSoak": "Sow directly in moist soil; zero treatment needed",
+      "mixTrichoderma": "5 g per litre soil drench or 1 kg/acre drip",
+      "mixCalcium": "2.5 ml per litre spray at flowering & fruit set",
+      "mixBollwormTrap": "Install 5–6 funnel traps per acre with pheromone lure",
+      "sprayEvening": "Evening (4 PM – 6 PM)",
+      "sprayMorning": "Morning (7 AM – 10 AM)",
+      "spraySoil": "Before irrigation",
+      "sprayAnytime": "Anytime during pest entry",
+      "spraySowing": "At sowing time",
+      "day0Insects": "Aphids, thrips or caterpillars visible on leaves",
+      "day7Insects": "Insect feeding stops & new healthy shoots appear",
+      "day0Disease": "Leaf spots or chewing damage starting on leaves",
+      "day7Disease": "Spread stops & crop canopy stays healthy green",
+      "day0Trap": "Adult flies and whiteflies entering field",
+      "day7Trap": "Visible pests trapped on sticky sheets; fewer eggs",
+      "day0Yellow": "Pale yellowing leaves and weak stem colour",
+      "day7Yellow": "Leaves turn rich dark green with fresh buds",
+      "day0Stunted": "Slow root growth and tired soil texture",
+      "day7Stunted": "Strong white roots and active stem branching",
+      "day0Fruitdrop": "Flowers dropping before fruit setting",
+      "day7Fruitdrop": "Stronger flower hold & healthy fruit swelling",
+      "day0Seed": "Prepare fine soil bed before sowing",
+      "day7Seed": "94%+ strong uniform germination sprouts"
+    }
   },
   "cart": {
     "title": "Your Bag",
@@ -331,7 +497,20 @@
     "whatsappUpdates": "WhatsApp Updates",
     "dispatch": "Dispatch",
     "dispatchEta": "Shipped within 24 hours from Krushimitraa Farm Hub",
-    "continueExploring": "Continue Shopping"
+    "continueExploring": "Continue Shopping",
+    "village": "Village / Taluka *",
+    "villagePlaceholder": "e.g. Niphad",
+    "otpSend": "Send OTP",
+    "otpSentBadge": "OTP: 1234",
+    "otpPlaceholder": "4-digit OTP",
+    "otpVerified": "Mobile Verified",
+    "codBadgeDefault": "Recommended",
+    "codPayExplain": "Pay cash after you get the parcel.",
+    "whatsappOrderBtn": "Order on WhatsApp",
+    "whatsappOrderReceipt": "Get WhatsApp Receipt",
+    "freeDeliveryProgress": "Shop ₹{amount} more for FREE delivery",
+    "totalExplain": "Products ₹{subtotal} + Delivery ₹{delivery} = ₹{total}. Pay on delivery.",
+    "noLoginNeeded": "No login needed — direct checkout"
   },
   "purity": {
     "kicker": "Lab Tested Purity",
@@ -408,15 +587,30 @@
   },
   "concierge": {
     "title": "Krushimitraa Help",
-    "subtitle": "Krushimitraa.com · Fast replies",
-    "intro": "Ask our help team about lab reports, farm sources, or quick WhatsApp orders.",
-    "continueWhatsapp": "Chat on WhatsApp",
+    "expertTitle": "Talk to Agri Expert Free",
+    "subtitle": "Krushimitraa.com · Fast free callback",
+    "intro": "Ask our help team about organic products, crop dosage, or quick WhatsApp orders.",
+    "expertIntro": "Enter your name and mobile number. Our agriculture expert will call you back free to guide on dosage and crop results.",
+    "leadNameLabel": "Farmer Name",
+    "leadPhoneLabel": "Mobile / WhatsApp No.",
+    "leadDistrictLabel": "District",
+    "leadVillageLabel": "Village / Taluka",
+    "leadCropLabel": "Crop (Optional)",
+    "leadProductLabel": "Product Query",
+    "leadQueryPlaceholder": "Describe your crop issue or question...",
+    "leadValidationError": "Please enter your name and a valid 10-digit mobile number.",
+    "bookFreeCallBtn": "Book Free Expert Call",
+    "confirmAlertTitle": "Free Expert Call Confirmed!",
+    "confirmAlertBody": "Thank you {name}. Our Agri Expert will call +91 {phone} shortly. Your request is saved.",
+    "confirmAlertToast": "Confirmed! Agri Expert callback #{id} saved for +91 {phone}.",
+    "doneBtn": "Done",
+    "continueWhatsapp": "Send Details on WhatsApp",
     "fabLabel": "WhatsApp Help",
-    "defaultPrompt": "Hi Krushimitraa Help, please suggest a good raw forest honey and spice pack for my home.",
+    "defaultPrompt": "Need free crop & dosage advice for my farm.",
     "quickPrompts": [
-      "Check lab report for a honey batch",
-      "Suggest daily spices & pure coconut oil",
-      "Ask about bulk orders or gift boxes",
+      "Need dosage & spray timing advice",
+      "Leaves turning yellow or pest attack",
+      "Suggest organic fertilizer or seeds",
       "Track my Krushimitraa order"
     ]
   },
@@ -477,7 +671,9 @@
     "privacyLink": "Privacy Policy",
     "privacyDesc": "How we protect your personal & order details",
     "goToShop": "Browse Shop",
-    "openBag": "Open Bag"
+    "openBag": "Open Bag",
+    "expertLeadsTitle": "Saved Free Agri Expert Requests",
+    "leadCapturedBadge": "Lead Captured · Free Callback"
   },
   "privacy": {
     "backToSettings": "Back to Profile & Settings",
@@ -516,7 +712,11 @@
       "originTag": "RAW FOREST",
       "originRegion": "Biligirirangana Hills, Western Ghats",
       "description": "Carefully collected from wild rock-bee combs inside deep forest trees. Gently strained through clean cotton cloth without heating so natural enzymes and pollen stay intact.",
-      "tastingNotes": ["Wild Jamun Blossom", "Warm Beeswax", "Rich Caramel Taste"]
+      "tastingNotes": [
+        "Wild Jamun Blossom",
+        "Warm Beeswax",
+        "Rich Caramel Taste"
+      ]
     },
     "shy-oil-01": {
       "name": "Urukku Velichenna Pure Coconut Oil",
@@ -525,7 +725,11 @@
       "originTag": "TRADITIONAL METHOD",
       "originRegion": "Thrissur Farms, Kerala",
       "description": "Made using the old Kerala home method: fresh first-press milk from sun-dried coconuts is slow-cooked in heavy bronze uruli pots until pure, fragrant oil separates naturally.",
-      "tastingNotes": ["Fresh Roasted Coconut", "Sweet Smooth Aroma", "51.4% Lauric Acid"]
+      "tastingNotes": [
+        "Fresh Roasted Coconut",
+        "Sweet Smooth Aroma",
+        "51.4% Lauric Acid"
+      ]
     },
     "shy-spice-01": {
       "name": "Tellicherry Bold Black Pepper",
@@ -534,7 +738,11 @@
       "originTag": "SINGLE FARM",
       "originRegion": "Wayanad Hills, Kerala",
       "description": "Hand-picked at full ripeness and sun-dried slowly on bamboo mats. Full of fresh pepper oils and warm spicy flavour.",
-      "tastingNotes": ["Fresh Citrus Hint", "Woody Aroma", "Strong Warm Spice"]
+      "tastingNotes": [
+        "Fresh Citrus Hint",
+        "Woody Aroma",
+        "Strong Warm Spice"
+      ]
     },
     "shy-ground-01": {
       "name": "Pure Lakadong Haldi (Turmeric)",
@@ -543,7 +751,11 @@
       "originTag": "STONE GROUND",
       "originRegion": "West Jaintia & Partner Organic Farms",
       "description": "Grown without chemical fertilizers and milled slowly in cool stone chakkis below 38°C to keep natural aroma, rich colour, and health benefits intact.",
-      "tastingNotes": ["Fresh Ginger Hint", "Earthy Saffron Colour", "Mild Sweet Aroma"]
+      "tastingNotes": [
+        "Fresh Ginger Hint",
+        "Earthy Saffron Colour",
+        "Mild Sweet Aroma"
+      ]
     },
     "shy-spice-02": {
       "name": "Idukki Bold Green Cardamom",
@@ -552,7 +764,11 @@
       "originTag": "SHADE DRIED",
       "originRegion": "Cardamom Hills, Idukki",
       "description": "Hand-picked large 8mm+ green cardamom pods gently dried to lock in bright green colour and rich black aromatic seeds.",
-      "tastingNotes": ["Fresh Cool Mint", "Sweet Floral Aroma", "Warm Spice"]
+      "tastingNotes": [
+        "Fresh Cool Mint",
+        "Sweet Floral Aroma",
+        "Warm Spice"
+      ]
     },
     "shy-honey-02": {
       "name": "Nilgiri High-Hill Forest Honey",
@@ -561,7 +777,11 @@
       "originTag": "RAW FOREST",
       "originRegion": "Nilgiri Hills, Tamil Nadu",
       "description": "Collected from wild mountain flowers at high hills. Thickens naturally in cool weather—a true sign of pure, unheated raw honey.",
-      "tastingNotes": ["Wild Mountain Flowers", "Light Citrus Hint", "Clean Herbal Finish"]
+      "tastingNotes": [
+        "Wild Mountain Flowers",
+        "Light Citrus Hint",
+        "Clean Herbal Finish"
+      ]
     },
     "shy-oil-02": {
       "name": "Wood-Pressed Black Sesame Oil",
@@ -570,7 +790,11 @@
       "originTag": "COLD PRESSED",
       "originRegion": "Erode & Western Ghats",
       "description": "Slowly pressed at 12 RPM inside a traditional Vagai wood ghani with a small touch of palm jaggery, giving deep golden, aromatic sesame oil.",
-      "tastingNotes": ["Roasted Black Til", "Smooth Nutty Taste", "Rich Antioxidants"]
+      "tastingNotes": [
+        "Roasted Black Til",
+        "Smooth Nutty Taste",
+        "Rich Antioxidants"
+      ]
     },
     "shy-ground-02": {
       "name": "Byadgi Sun-Dried Red Chilli",
@@ -579,7 +803,11 @@
       "originTag": "STONE GROUND",
       "originRegion": "Haveri & Malnad Belt, Karnataka",
       "description": "Authentic sun-dried Byadgi chillies stone-ground in small weekly batches. Gives curries and tadkas a natural rich red colour without harsh heat.",
-      "tastingNotes": ["Sun-Dried Sweet", "Gentle Smoky Taste", "Mild Warmth"]
+      "tastingNotes": [
+        "Sun-Dried Sweet",
+        "Gentle Smoky Taste",
+        "Mild Warmth"
+      ]
     },
     "shy-honey-03": {
       "name": "Coorg Coffee Flower Raw Honey",
@@ -588,7 +816,11 @@
       "originTag": "SINGLE BLOOM",
       "originRegion": "Madikeri, Coorg",
       "description": "Collected during the short white coffee flower bloom in Coorg estates. Smooth dark-amber honey with gentle floral and cocoa-like notes.",
-      "tastingNotes": ["Coffee Blossom", "Mild Caramel", "Light Cocoa Note"]
+      "tastingNotes": [
+        "Coffee Blossom",
+        "Mild Caramel",
+        "Light Cocoa Note"
+      ]
     },
     "shy-spice-03": {
       "name": "Real Ceylon Cinnamon Sticks",
@@ -597,7 +829,11 @@
       "originTag": "PURE CEYLON",
       "originRegion": "Western Ghats & Southern Farms",
       "description": "Real Ceylon cinnamon peeled by hand into soft thin rolls that break easily by hand. Gentle sweet-warm taste ideal for daily tea and cooking.",
-      "tastingNotes": ["Sweet Warm Bark", "Soft Clove Note", "Fresh Citrus Hint"]
+      "tastingNotes": [
+        "Sweet Warm Bark",
+        "Soft Clove Note",
+        "Fresh Citrus Hint"
+      ]
     },
     "shy-oil-03": {
       "name": "A2 Bilona Cow Ghee",
@@ -606,7 +842,11 @@
       "originTag": "TRADITIONAL METHOD",
       "originRegion": "Shimoga Forest Pastures, Karnataka",
       "description": "Made by the traditional Vedic bilona method: A2 milk from forest-grazing desi cows is turned into curd in earthen pots, hand-churned with a wooden churner, and slow-simmered.",
-      "tastingNotes": ["Golden Danedar Grain", "Rich Roasted Nut Aroma", "Clean Taste"]
+      "tastingNotes": [
+        "Golden Danedar Grain",
+        "Rich Roasted Nut Aroma",
+        "Clean Taste"
+      ]
     },
     "shy-spice-04": {
       "name": "Kanyakumari Pure Whole Cloves",
@@ -615,7 +855,11 @@
       "originTag": "SUN CURED",
       "originRegion": "Mahendragiri Hills, Kanyakumari",
       "description": "Fresh Kanyakumari cloves picked at peak bud stage with all natural oil intact. Floats straight in water—a classic home test for pure cloves.",
-      "tastingNotes": ["Rich Warm Spice", "Sweet Clove Oil", "Long Fresh Aroma"]
+      "tastingNotes": [
+        "Rich Warm Spice",
+        "Sweet Clove Oil",
+        "Long Fresh Aroma"
+      ]
     },
     "shy-ground-03": {
       "name": "Roasted Dhania-Jeera Blend",
@@ -624,7 +868,11 @@
       "originTag": "STONE GROUND",
       "originRegion": "Sahyadri Mill House, Maharashtra",
       "description": "Fragrant Indori coriander seeds and Unjha cumin gently roasted on iron pans and slowly ground on stone. Brings instant home-cooked aroma to every dal and sabzi.",
-      "tastingNotes": ["Roasted Coriander", "Warm Earthy Jeera", "Fresh Home Aroma"]
+      "tastingNotes": [
+        "Roasted Coriander",
+        "Warm Earthy Jeera",
+        "Fresh Home Aroma"
+      ]
     },
     "shy-honey-04": {
       "name": "Wayanad Small-Bee Honey",
@@ -633,61 +881,245 @@
       "originTag": "RARE HARVEST",
       "originRegion": "Wayanad Forest, Kerala",
       "description": "Collected carefully in small quantities from wild stingless forest bees. Naturally tangy and nutrient-rich honey harvested only once a year.",
-      "tastingNotes": ["Tangy Berry Note", "Natural Propolis", "Rich Herbal Taste"]
+      "tastingNotes": [
+        "Tangy Berry Note",
+        "Natural Propolis",
+        "Rich Herbal Taste"
+      ]
     },
     "km-seed-01": {
       "name": "Desi Vegetable Seed Kit",
-      "subtitle": "12 pure non-GMO desi vegetable seed varieties with 94% germination",
+      "subtitle": "12 desi vegetable seeds. Save yearly.",
       "microHeader": "PURE DESI SEEDS",
       "originTag": "NON-GMO SEEDS",
       "originRegion": "Sahyadri Seed Bank, Pune",
       "description": "Saved by Maharashtra farming families: untreated desi tomato, gawar, bhindi, brinjal, palak, methi, ridge gourd, and chilli seeds. Farmers can save seeds every year with zero chemical coating.",
-      "tastingNotes": ["94% Germination Tested", "Save Seeds Every Year", "Zero Chemical Coating"]
+      "tastingNotes": [
+        "94% Germination Tested",
+        "Save Seeds Every Year",
+        "Zero Chemical Coating"
+      ]
     },
     "km-seed-02": {
       "name": "Khapli Desi Wheat Seeds",
-      "subtitle": "Drought-strong traditional desi wheat seed for organic farms",
+      "subtitle": "Drought-strong desi wheat seed.",
       "microHeader": "DESI KHAPLI",
       "originTag": "DESI GRAIN SEED",
       "originRegion": "Satara & Sangli Farms, Maharashtra",
       "description": "Traditional Indian Khapli wheat seed suited for rainfed and organic farms. Needs less water, fights crop rust naturally, and earns up to double price in organic grain markets.",
-      "tastingNotes": ["Strong Crop Health", "Needs Less Water", "2x Organic Rate"]
+      "tastingNotes": [
+        "Strong Crop Health",
+        "Needs Less Water",
+        "2x Organic Rate"
+      ]
     },
     "km-fert-01": {
       "name": "NPOP Organic Earthworm Vermicompost",
-      "subtitle": "Natural rich organic manure approved for organic farming",
+      "subtitle": "Boosts soil fertility and root strength.",
       "microHeader": "NPOP ORGANIC",
       "originTag": "ORGANIC MANURE",
       "originRegion": "Mulshi & Kolhapur Goshala Units",
       "description": "Made by earthworms fed only on desi cow dung and farm leaves—never city waste. Rich in organic carbon and helpful soil microbes for stronger crop roots.",
-      "tastingNotes": ["18.5% Organic Carbon", "Live Soil Microbes", "Organic Farming Approved"]
+      "tastingNotes": [
+        "18.5% Organic Carbon",
+        "Live Soil Microbes",
+        "Organic Farming Approved"
+      ]
     },
     "km-fert-02": {
       "name": "Jeevamrut & Seaweed Organic Liquid",
-      "subtitle": "Natural soil booster & plant tonic for better flowering and yield",
+      "subtitle": "Increases flowers and stops fruit drop.",
       "microHeader": "ORGANIC TONIC",
       "originTag": "ORGANIC GROWTH",
       "originRegion": "Konkan Coastal Unit",
       "description": "Blends traditional fermented Jeevamrut with natural coastal seaweed nutrients. Easy to use in drip irrigation or spray pumps to boost flowers and crop weight.",
-      "tastingNotes": ["Drip & Spray Ready", "Live Helpful Microbes", "Organic Certified"]
+      "tastingNotes": [
+        "Drip & Spray Ready",
+        "Live Helpful Microbes",
+        "Organic Certified"
+      ]
     },
     "km-pest-01": {
       "name": "Cold-Pressed 1500 PPM Neem Bio-Pesticide",
-      "subtitle": "Residue-free neem spray approved under Indian organic farming rules",
+      "subtitle": "Kills sucking insects. Safe for crop.",
       "microHeader": "1500 PPM NEEM OIL",
       "originTag": "RESIDUE FREE",
       "originRegion": "Nashik & Vidarbha Cooperatives",
       "description": "Cold-pressed pure neem seed oil standardized to 1500 PPM strength with natural plant mixer. Controls whitefly, aphids, thrips, and mites with zero waiting days before harvest.",
-      "tastingNotes": ["0-Day Harvest Wait", "Bee & Soil Safe", "Organic Law Approved"]
+      "tastingNotes": [
+        "0-Day Harvest Wait",
+        "Bee & Soil Safe",
+        "Organic Law Approved"
+      ]
     },
     "km-pest-02": {
       "name": "Dashparni Ark Herbal Crop Spray",
-      "subtitle": "Traditional 10-leaf fermented herbal spray safe for bees & soil",
+      "subtitle": "Stops caterpillars & worms naturally.",
       "microHeader": "10-LEAF HERBAL ARK",
       "originTag": "ORGANIC LAW SAFE",
       "originRegion": "Sahyadri Natural Farming Group",
       "description": "Slow-fermented 40-day extract of 10 strong native leaves like Neem, Karanj, Nirgudi, Sitaphal, and Papaya with garlic-ginger. Protects vegetables and pulses from pests safely.",
-      "tastingNotes": ["10 Native Leaves", "Zero Chemical Residue", "Bee & Earthworm Safe"]
+      "tastingNotes": [
+        "10 Native Leaves",
+        "Zero Chemical Residue",
+        "Bee & Earthworm Safe"
+      ]
+    },
+    "km-trap-01": {
+      "name": "Yellow Sticky & Pheromone Trap Kit",
+      "subtitle": "Catches whitefly & fruit fly cleanly.",
+      "microHeader": "10 TRAPS + 2 LURES",
+      "originTag": "ZERO SPRAY TRAP",
+      "originRegion": "Pune Agri-Tech Bio Unit",
+      "description": "Bright yellow sticky traps with fruit-fly lures catch pests before they lay eggs on your crops.",
+      "tastingNotes": [
+        "Rain-Proof Glue",
+        "45-Day Field Life",
+        "Saves 40% Spray Cost"
+      ]
+    },
+    "km-fert-03": {
+      "name": "Green-Leaf Humic & Zinc Bio-Tonic",
+      "subtitle": "Cures yellow leaves and boosts growth.",
+      "microHeader": "ANTI-YELLOWING TONIC",
+      "originTag": "GREEN LEAF BOOST",
+      "originRegion": "Kolhapur Bio-Agri Unit",
+      "description": "Natural humic acid and bio-zinc turns yellow leaves dark green and restarts crop growth quickly.",
+      "tastingNotes": [
+        "Fast Leaf Greening",
+        "Stops Flower Drop",
+        "Drip & Spray Ready"
+      ]
+    },
+    "km-fung-01": {
+      "name": "Organic Trichoderma Bio-Fungicide",
+      "subtitle": "Stops root rot & wilt fungus cleanly.",
+      "microHeader": "ROOT & WILT SHIELD",
+      "originTag": "BIO-FUNGICIDE",
+      "originRegion": "Baramati & Pune Bio-Agri Unit",
+      "description": "Beneficial Trichoderma spores protect crop roots from wilt, collar rot, and soil fungus naturally without chemicals.",
+      "tastingNotes": [
+        "Stops Root Wilt",
+        "Live Good Fungi",
+        "Drip & Drench Ready"
+      ]
+    },
+    "km-fert-04": {
+      "name": "Organic Flower & Fruit Booster",
+      "subtitle": "Stops fruit drop & improves fruit size.",
+      "microHeader": "CALCIUM + BORON",
+      "originTag": "ANTI-FRUIT DROP",
+      "originRegion": "Sangli & Nashik Grape Growers Coop",
+      "description": "Natural amino calcium and boron strengthens flower stalks, stops pomegranate & tomato cracking, and boosts fruit shine.",
+      "tastingNotes": [
+        "Stops Fruit Cracking",
+        "Stronger Flowers",
+        "Better Fruit Weight"
+      ]
+    },
+    "km-pest-03": {
+      "name": "Beauveria Thrips & Whitefly Control",
+      "subtitle": "Stops onion thrips & cotton whitefly.",
+      "microHeader": "THRIPS & WHITEFLY",
+      "originTag": "BIO-CONTROL",
+      "originRegion": "Ahilyanagar Bio-Control Centre",
+      "description": "Natural Beauveria spray targets stubborn thrips in onions and whitefly in cotton with zero chemical smell or residue.",
+      "tastingNotes": [
+        "Stops Thrips",
+        "Crop & Leaf Safe",
+        "Zero Chemical Residue"
+      ]
+    },
+    "km-trap-02": {
+      "name": "Bollworm & Borer Funnel Trap Set",
+      "subtitle": "Catches bollworm moths before eggs hatch.",
+      "microHeader": "5 FUNNEL TRAPS + LURES",
+      "originTag": "MOTH CONTROL",
+      "originRegion": "Jalgaon & Nagpur Farm Tech Coop",
+      "description": "Reusable funnel traps with moth lures stop cotton pink bollworm, soybean pod borer, and tomato fruit borer without sprays.",
+      "tastingNotes": [
+        "Reusable Funnels",
+        "45-Day Moth Lure",
+        "Zero Spray Needed"
+      ]
+    },
+    "km-seed-03": {
+      "name": "Nashik Red Onion & Tomato Seed Duo",
+      "subtitle": "5-month storage onion & hardy tomato seeds.",
+      "microHeader": "FARMER FAVORITE",
+      "originTag": "HIGH GERMINATION",
+      "originRegion": "Lasalgaon & Niphad Seed Farmers",
+      "description": "Desi Nashik red onion seeds bred for long chawl storage paired with hardy open-pollinated tomato seeds with 95% germination.",
+      "tastingNotes": [
+        "5-Month Storage",
+        "95% Germination",
+        "Untreated Desi Seed"
+      ]
+    },
+    "shy-ground-04": {
+      "name": "Kolhapur Natural Jaggery Powder",
+      "subtitle": "Unbleached chemical-free sugarcane jaggery.",
+      "microHeader": "ZERO CHEMICAL BLEACH",
+      "originTag": "FARM DIRECT",
+      "originRegion": "Panchganga Belt, Kolhapur",
+      "description": "Cleaned using natural okra juice with zero sulphur or washing soda. Deep golden mineral-rich jaggery powder packed fresh.",
+      "tastingNotes": [
+        "Natural Cane Sweetness",
+        "Zero Sulphur Bleach",
+        "Rich Iron & Minerals"
+      ]
     }
+  },
+  "languageModal": {
+    "title": "Choose Your Language",
+    "subtitle": "तुमची भाषा निवडा · अपनी भाषा चुनें",
+    "marathiLabel": "मराठी",
+    "marathiSub": "Maharashtra & Farmer Default",
+    "hindiLabel": "हिंदी",
+    "hindiSub": "Hindi Language",
+    "englishLabel": "English",
+    "englishSub": "Simple Indian English",
+    "recommended": "Default"
+  },
+  "crops": {
+    "all": "All Crops",
+    "grapes": "Grapes",
+    "onion": "Onion",
+    "tomato": "Tomato",
+    "cotton": "Cotton",
+    "soybean": "Soybean",
+    "sugarcane": "Sugarcane",
+    "pomegranate": "Pomegranate"
+  },
+  "problems": {
+    "all": "All Crop Problems",
+    "insects": "Insects / Pests",
+    "disease": "Crop Disease",
+    "yellowing": "Yellow Leaves",
+    "stunted": "Slow Growth",
+    "fruitdrop": "Flower / Fruit Drop"
+  },
+  "districts": {
+    "nashik": "Nashik",
+    "pune": "Pune",
+    "satara": "Satara",
+    "ahilyanagar": "Ahilyanagar",
+    "kolhapur": "Kolhapur",
+    "solapur": "Solapur",
+    "jalgaon": "Jalgaon",
+    "nagpur": "Nagpur"
+  },
+  "orders": {
+    "kicker": "My Orders",
+    "title": "Your Orders",
+    "subtitle": "Track orders, check COD/UPI details, or re-order in 1 click.",
+    "emptyTitle": "No orders yet",
+    "emptyDesc": "Once you order seeds, sprays, or harvests, your order receipt will appear here.",
+    "shopNow": "Shop Now",
+    "reorderBtn": "Re-Order in 1 Click",
+    "helpWhatsapp": "Help on WhatsApp",
+    "statusPacked": "Ready for Dispatch",
+    "paymentCodTag": "COD (Pay on Delivery)",
+    "paymentUpiTag": "Paid via UPI"
   }
 }

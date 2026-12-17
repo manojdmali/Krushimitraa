@@ -27,9 +27,12 @@ export const PuritySection: React.FC<PuritySectionProps> = ({
 }) => {
   const { t, getProductCopy } = useLanguage();
   const [batchQuery, setBatchQuery] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState<Product>(PRODUCTS[0]);
+  const labProducts = PRODUCTS.filter((p): p is Product & { labReport: NonNullable<Product['labReport']> } =>
+    Boolean(p.labReport)
+  );
+  const [selectedProduct, setSelectedProduct] = useState(labProducts[0]);
 
-  const matchingProducts = PRODUCTS.filter((p) => {
+  const matchingProducts = labProducts.filter((p) => {
     const q = batchQuery.trim().toLowerCase();
     if (!q) return true;
     const loc = getProductCopy(p);

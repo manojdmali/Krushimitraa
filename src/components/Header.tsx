@@ -5,11 +5,13 @@ import {
   ChevronDown,
   Globe,
   Home,
-  Menu,
   MessageCircle,
+  PackageCheck,
+  Phone,
   Search,
   ShoppingBag,
-  Store,
+  ShoppingCart,
+  Sprout,
   User,
   X,
 } from 'lucide-react';
@@ -23,7 +25,6 @@ interface HeaderProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
   cartCount: number;
-  cartSubtotal: number;
   cartOpen: boolean;
   onOpenCart: () => void;
   onOpenWhatsApp: () => void;
@@ -37,7 +38,6 @@ export const Header: React.FC<HeaderProps> = ({
   searchQuery,
   onSearchChange,
   cartCount,
-  cartSubtotal,
   cartOpen,
   onOpenCart,
   onOpenWhatsApp,
@@ -46,9 +46,20 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { lang, setLang, t } = useLanguage();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [cartBump, setCartBump] = useState(false);
+  const prevCartCount = useRef(cartCount);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (cartCount > prevCartCount.current) {
+      setCartBump(true);
+      const timer = window.setTimeout(() => setCartBump(false), 450);
+      prevCartCount.current = cartCount;
+      return () => window.clearTimeout(timer);
+    }
+    prevCartCount.current = cartCount;
+  }, [cartCount]);
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
@@ -60,23 +71,20 @@ export const Header: React.FC<HeaderProps> = ({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  const currentLangOption = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
-
   const navItems: Array<{ id: NavSection; label: string }> = [
     { id: 'home', label: t.nav.home },
-    { id: 'shop', label: t.nav.shop },
+    { id: 'shop', label: t.nav.cropShop },
+    { id: 'orders', label: t.nav.orders },
     { id: 'story', label: t.nav.story },
     { id: 'profile', label: t.nav.profile },
-    { id: 'contact', label: t.nav.contact },
   ];
 
   const handleNavClick = (section: NavSection) => {
     onNavigate(section);
-    setMobileMenuOpen(false);
   };
 
   const mobileTabs: Array<{
-    id: 'home' | 'shop' | 'profile' | 'bag';
+    id: 'home' | 'shop' | 'bag' | 'orders' | 'help';
     label: string;
     icon: React.FC<{ className?: string }>;
     isActive: boolean;
@@ -91,47 +99,52 @@ export const Header: React.FC<HeaderProps> = ({
     },
     {
       id: 'shop',
-      label: t.nav.shop,
-      icon: Store,
+      label: t.nav.cropShop,
+      icon: Sprout,
       isActive: !cartOpen && activeSection === 'shop',
       onClick: () => handleNavClick('shop'),
     },
     {
-      id: 'profile',
-      label: t.nav.profile,
-      icon: User,
-      isActive: !cartOpen && (activeSection === 'profile' || activeSection === 'privacy'),
-      onClick: () => handleNavClick('profile'),
-    },
-    {
       id: 'bag',
-      label: cartCount > 0 ? `₹${cartSubtotal}` : t.nav.bag,
+      label: t.nav.bag,
       icon: ShoppingBag,
       isActive: cartOpen,
-      onClick: () => {
-        setMobileMenuOpen(false);
-        onOpenCart();
-      },
+      onClick: () => onOpenCart(),
+    },
+    {
+      id: 'orders',
+      label: t.nav.orders,
+      icon: PackageCheck,
+      isActive: !cartOpen && activeSection === 'orders',
+      onClick: () => handleNavClick('orders'),
+    },
+    {
+      id: 'help',
+      label: t.nav.callWhatsapp,
+      icon: Phone,
+      isActive: false,
+      onClick: () => onOpenWhatsApp(),
     },
   ];
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 border-b border-[#E6DFD3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3 lg:gap-6">
-          {/* Zone 1: Single-line Krushimitraa Brand Emblem + Wordmark */}
+        {/* Mobile: strictly 4 things (Logo | भाषा ▾ | Search | Cart badge). Desktop: clean full bar */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 lg:gap-6">
+          {/* 1. Brand Logo */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B2B] rounded-lg"
           >
-            <KrushimitraaLogo size={34} />
+            <KrushimitraaLogo size={32} />
             <span className="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-[#1B3B2B]">
               {t.brand.name}
             </span>
           </button>
 
-          {/* Zone 2: Centered single-line navigation links with gliding underline */}
+          {/* Desktop Nav Links */}
           <nav
             className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium"
             aria-label="Main navigation"
@@ -165,28 +178,28 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Action controls + Compact Language Switcher (EN / हि / म) */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            {/* Language Dropdown Switcher */}
+          {/* Right Controls: 2. भाषा ▾ | 3. Search | 4. Cart (+ Desktop Login/Help) */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* Language Switcher Pill */}
             <div className="relative" ref={langMenuRef}>
               <button
                 type="button"
                 onClick={() => setLangMenuOpen((prev) => !prev)}
-                className="min-h-[38px] px-2.5 rounded-lg border border-[#E2D9C8] bg-white hover:bg-[#EFEAE0] text-[#1B3B2B] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[38px] px-2.5 sm:px-3 rounded-lg border border-[#E2D9C8] bg-white hover:bg-[#EFEAE0] text-[#1B3B2B] text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 aria-label={t.nav.language}
                 aria-expanded={langMenuOpen}
                 aria-haspopup="listbox"
               >
-                <Globe className="w-3.5 h-3.5 text-[#C88A2E]" />
-                <span>{currentLangOption.shortLabel}</span>
-                <ChevronDown className="w-3 h-3 text-[#64748B]" />
+                <Globe className="w-3.5 h-3.5 text-[#C88A2E] shrink-0" />
+                <span>{t.nav.languageBtn}</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
               </button>
 
               {langMenuOpen && (
                 <div
                   role="listbox"
                   aria-label={t.nav.language}
-                  className="absolute right-0 mt-1.5 w-40 bg-white rounded-xl border border-[#E6DFD3] shadow-lg py-1.5 z-50"
+                  className="absolute right-0 mt-1.5 w-44 bg-white rounded-xl border border-[#E6DFD3] shadow-lg py-1.5 z-50"
                 >
                   {LANGUAGES.map((opt) => {
                     const selected = opt.code === lang;
@@ -200,17 +213,14 @@ export const Header: React.FC<HeaderProps> = ({
                           setLang(opt.code);
                           setLangMenuOpen(false);
                         }}
-                        className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                        className={`w-full px-3.5 py-2.5 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
                           selected
-                            ? 'bg-[#1B3B2B]/8 text-[#1B3B2B] font-semibold'
+                            ? 'bg-[#1B3B2B]/8 text-[#1B3B2B] font-bold'
                             : 'text-[#334155] hover:bg-[#FAF8F5]'
                         }`}
                       >
-                        <span>
-                          {opt.nativeName}{' '}
-                          <span className="text-[10px] text-[#64748B]">({opt.shortLabel})</span>
-                        </span>
-                        {selected && <Check className="w-3.5 h-3.5 text-[#1B3B2B]" />}
+                        <span>{opt.nativeName}</span>
+                        {selected && <Check className="w-4 h-4 text-[#1B3B2B]" />}
                       </button>
                     );
                   })}
@@ -218,40 +228,51 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
 
+            {/* Search Toggle */}
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
-              className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-lg text-[#1E293B] hover:bg-[#EFEAE0] active:scale-95 transition-all cursor-pointer"
+              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[#1E293B] hover:bg-[#EFEAE0] active:scale-95 transition-all cursor-pointer"
               aria-label="Toggle product search"
               aria-expanded={searchOpen}
             >
               {searchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
             </button>
 
+            {/* Desktop WhatsApp */}
             <button
               type="button"
               onClick={onOpenWhatsApp}
-              className="hidden sm:inline-flex min-w-[38px] min-h-[38px] items-center justify-center rounded-lg text-[#1B3B2B] hover:bg-[#EFEAE0] active:scale-95 transition-all cursor-pointer"
+              className="hidden md:inline-flex min-w-[40px] min-h-[40px] items-center justify-center rounded-lg text-[#1B3B2B] hover:bg-[#EFEAE0] active:scale-95 transition-all cursor-pointer"
               aria-label={t.concierge.fabLabel}
               title={t.concierge.fabLabel}
             >
               <MessageCircle className="w-5 h-5" />
             </button>
 
-            <button
+            {/* Cart Icon + Badge (Fly-To-Cart Target) */}
+            <motion.button
               type="button"
+              data-cart-target="header"
               onClick={onOpenCart}
-              className="relative min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-lg text-[#1E293B] hover:bg-[#EFEAE0] active:scale-95 transition-all cursor-pointer"
+              animate={cartBump ? { scale: [1, 1.24, 0.94, 1] } : { scale: 1 }}
+              transition={{ duration: 0.42, ease: 'easeOut' }}
+              className={`relative min-w-[44px] min-h-[42px] inline-flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
+                cartCount > 0
+                  ? 'bg-[#1B3B2B] text-[#FAF8F5] shadow-xs'
+                  : 'text-[#1E293B] hover:bg-[#EFEAE0]'
+              }`}
               aria-label={`${t.nav.bag} (${cartCount})`}
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingCart className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#1B3B2B] text-[#FAF8F5] text-[10px] font-semibold tabular-nums flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-[#B91C1C] border-2 border-[#FAF8F5] text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
-            </button>
+            </motion.button>
 
+            {/* Desktop Login/Profile */}
             <button
               type="button"
               onClick={onOpenLogin}
@@ -259,16 +280,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <User className="w-3.5 h-3.5" />
               <span>{userEmail ? userEmail.split('@')[0] : t.nav.login}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-lg text-[#1E293B] hover:bg-[#EFEAE0] active:scale-95 transition-all cursor-pointer"
-              aria-label="Open menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -285,15 +296,15 @@ export const Header: React.FC<HeaderProps> = ({
                   onSearchChange(e.target.value);
                   if (activeSection !== 'shop') onNavigate('shop');
                 }}
-                placeholder={t.nav.searchPlaceholder}
-                className="w-full text-sm text-[#1E293B] placeholder:text-[#94A3B8] bg-transparent focus:outline-none"
+                placeholder={t.home.voiceSearchPlaceholder}
+                className="w-full text-base text-[#1E293B] placeholder:text-[#94A3B8] bg-transparent focus:outline-none"
                 autoFocus
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
-                  className="text-xs font-medium text-[#64748B] hover:text-[#1E293B] whitespace-nowrap cursor-pointer"
+                  className="text-xs font-semibold text-[#64748B] hover:text-[#1E293B] whitespace-nowrap cursor-pointer"
                 >
                   {t.nav.clear}
                 </button>
@@ -301,98 +312,39 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
         )}
-
-        {/* Mobile Drawer Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#E6DFD3] bg-[#FAF8F5] px-4 py-4 space-y-2 shadow-lg">
-            {/* 3-Language Quick Toggle Bar inside Mobile Menu */}
-            <div className="pb-2.5 mb-1 border-b border-[#E6DFD3]">
-              <span className="block text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mb-2">
-                {t.nav.language}
-              </span>
-              <div className="grid grid-cols-3 gap-2">
-                {LANGUAGES.map((opt) => {
-                  const selected = opt.code === lang;
-                  return (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      onClick={() => setLang(opt.code)}
-                      className={`min-h-[40px] rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                        selected
-                          ? 'bg-[#1B3B2B] text-[#FAF8F5]'
-                          : 'bg-white border border-[#E2D9C8] text-[#1E293B] hover:bg-[#EFEAE0]'
-                      }`}
-                    >
-                      {opt.nativeName}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left px-3.5 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                  activeSection === item.id
-                    ? 'bg-[#1B3B2B] text-[#FAF8F5] font-semibold'
-                    : 'text-[#1E293B] hover:bg-[#EFEAE0]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-            <div className="pt-2 border-t border-[#E6DFD3] flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenLogin();
-                }}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B3B2B] text-[#FAF8F5] text-sm font-semibold cursor-pointer"
-              >
-                <User className="w-4 h-4" />
-                <span>{userEmail ? userEmail.split('@')[0] : t.nav.login}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenWhatsApp();
-                }}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#1B3B2B] text-[#1B3B2B] text-sm font-semibold cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{t.nav.concierge}</span>
-              </button>
-            </div>
-          </div>
-        )}
       </header>
 
-      {/* Enhanced Mobile Fixed Bottom Thumb Navigation — Tactile, High-Contrast Active Pill & Full Hitbox */}
+      {/* Fixed 5-Tab Mobile Bottom Thumb Navigation */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#DFD7C8] shadow-[0_-4px_20px_rgba(27,59,43,0.08)] pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#DFD7C8] shadow-[0_-4px_20px_rgba(27,59,43,0.1)] pb-safe"
         aria-label="Mobile quick navigation"
       >
-        <div className="grid grid-cols-4 h-[62px] px-1.5 gap-1 items-center">
+        <div className="grid grid-cols-5 h-[66px] px-1 gap-0.5 items-center">
           {mobileTabs.map((tab) => {
             const Icon = tab.icon;
             const isBag = tab.id === 'bag';
+            const isHelp = tab.id === 'help';
             return (
               <motion.button
                 key={tab.id}
                 type="button"
+                data-cart-target={isBag ? 'mobile-bottom' : undefined}
                 whileTap={{ scale: 0.92 }}
-                transition={{ duration: 0.12 }}
+                animate={
+                  isBag && cartBump
+                    ? { scale: [1, 1.18, 0.95, 1] }
+                    : { scale: 1 }
+                }
+                transition={{ duration: 0.3 }}
                 onClick={tab.onClick}
                 aria-current={tab.isActive ? 'page' : undefined}
                 aria-label={isBag ? `${t.nav.bag} (${cartCount})` : tab.label}
-                className={`relative h-[52px] w-full rounded-xl flex flex-col items-center justify-center gap-0.5 touch-manipulation select-none cursor-pointer transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B2B] ${
-                  tab.isActive ? 'text-[#1B3B2B]' : 'text-[#64748B] active:bg-[#F3EFE8]'
+                className={`relative h-[54px] w-full rounded-xl flex flex-col items-center justify-center gap-0.5 touch-manipulation select-none cursor-pointer transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B3B2B] ${
+                  tab.isActive
+                    ? 'text-[#1B3B2B]'
+                    : isHelp
+                      ? 'text-[#1B3B2B] bg-[#E5B769]/15'
+                      : 'text-[#475569] active:bg-[#F3EFE8]'
                 }`}
               >
                 {tab.isActive && (
@@ -408,15 +360,15 @@ export const Header: React.FC<HeaderProps> = ({
                   <motion.span
                     layoutId="mobileBottomTopIndicator"
                     transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className="absolute -top-[5px] left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-full bg-[#1B3B2B]"
+                    className="absolute -top-[5px] left-1/2 -translate-x-1/2 w-7 h-[3px] rounded-full bg-[#1B3B2B]"
                     aria-hidden="true"
                   />
                 )}
 
                 <div className="relative z-10 flex items-center justify-center">
                   <Icon
-                    className={`w-[21px] h-[21px] transition-transform duration-150 ${
-                      tab.isActive ? 'scale-105 stroke-[2.3]' : 'stroke-[1.8]'
+                    className={`w-[20px] h-[20px] transition-transform duration-150 ${
+                      tab.isActive ? 'scale-105 stroke-[2.3]' : 'stroke-[1.9]'
                     }`}
                   />
                   {isBag && cartCount > 0 && (
@@ -427,8 +379,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 <span
-                  className={`relative z-10 text-[11px] leading-none tracking-tight tabular-nums ${
-                    tab.isActive ? 'font-bold text-[#1B3B2B]' : 'font-medium text-[#475569]'
+                  className={`relative z-10 text-[10px] leading-tight tracking-tight truncate max-w-full px-0.5 tabular-nums ${
+                    tab.isActive || isHelp ? 'font-bold text-[#1B3B2B]' : 'font-medium text-[#475569]'
                   }`}
                 >
                   {tab.label}

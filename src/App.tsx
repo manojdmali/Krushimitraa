@@ -12,15 +12,20 @@ import {
   X,
 } from 'lucide-react';
 import {
+  AgriExpertLead,
   CartItem,
   CategoryFilter,
+  CropKey,
   NavSection,
+  OrderConfirmation,
+  PackOption,
   PriceRangeKey,
+  ProblemKey,
   Product,
   SortOption,
   StoreSegment,
 } from './types';
-import { isFarmerCategory, PRODUCTS } from './data/products';
+import { CROP_KEYS, isFarmerCategory, PROBLEM_KEYS, PRODUCTS } from './data/products';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
 import { BotanicalBackdrop, TraditionalCatalogBackdrop } from './components/KrushimitraaLogo';
@@ -28,13 +33,20 @@ import { CATEGORY_OPTIONS, FilterSidebar } from './components/FilterSidebar';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
+import { OrdersView } from './components/OrdersView';
+import { FlyToCartItem, FlyToCartOverlay } from './components/FlyToCartOverlay';
 import {
   CompactNMRProofBand,
   ContactSection,
   PuritySection,
   StoryAndCultureSection,
 } from './components/HeritageSections';
-import { Footer, LoginModal, WhatsAppConcierge } from './components/ConciergeAndModals';
+import {
+  Footer,
+  LanguageSplashModal,
+  LoginModal,
+  WhatsAppConcierge,
+} from './components/ConciergeAndModals';
 import {
   MemberProfile,
   PrivacyPolicySection,
@@ -58,11 +70,21 @@ function matchesPriceRange(price: number, range: PriceRangeKey): boolean {
 }
 
 export default function App() {
-  const { t, getCategoryLabel, getProductCopy, formatText } = useLanguage();
+  const {
+    t,
+    getCategoryLabel,
+    getCropLabel,
+    getProblemLabel,
+    getProductCopy,
+    formatText,
+  } = useLanguage();
 
   const [activeSection, setActiveSection] = useState<NavSection>('home');
   const [storeSegment, setStoreSegment] = useState<StoreSegment>('all');
+  const [selectedCrop, setSelectedCrop] = useState<CropKey>('all');
+  const [selectedProblem, setSelectedProblem] = useState<ProblemKey>('all');
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('All Products');
+  const [offersOnly, setOffersOnly] = useState<boolean>(false);
   const [selectedPrice, setSelectedPrice] = useState<PriceRangeKey>('all');
   const [minRating, setMinRating] = useState<number>(0);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
@@ -81,17 +103,32 @@ export default function App() {
   const [whatsAppProduct, setWhatsAppProduct] = useState<Product | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [confirmAlert, setConfirmAlert] = useState<string | null>(null);
+  const [flyItems, setFlyItems] = useState<FlyToCartItem[]>([]);
 
-  // Persisted localStorage cart, wishlist, and member email
+  // Persisted cart
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('krushimitraa_cart_v1');
       if (saved) {
-        const parsed = JSON.parse(saved) as Array<{ id: string; quantity: number }>;
+        const parsed = JSON.parse(saved) as Array<{
+          id: string;
+          quantity: number;
+          selectedPackLabel?: string;
+          unitPrice?: number;
+          unitMrp?: number;
+        }>;
         return parsed
-          .map((entry) => {
+          .map((entry): CartItem | null => {
             const product = PRODUCTS.find((p) => p.id === entry.id);
-            return product && entry.quantity > 0 ? { product, quantity: entry.quantity } : null;
+            if (!product || entry.quantity <= 0) return null;
+            return {
+              product,
+              quantity: entry.quantity,
+              selectedPackLabel: entry.selectedPackLabel ?? product.weight,
+              unitPrice: entry.unitPrice ?? product.price,
+              unitMrp: entry.unitMrp ?? product.mrp,
+            };
           })
           .filter((x): x is CartItem => x !== null);
       }
@@ -99,6 +136,15 @@ export default function App() {
       // ignore storage errors
     }
     return [];
+  });
+
+  const [orders, setOrders] = useState<OrderConfirmation[]>(() => {
+    try {
+      const saved = localStorage.getItem('krushimitraa_orders_v1');
+      return saved ? (JSON.parse(saved) as OrderConfirmation[]) : [];
+    } catch {
+      return [];
+    }
   });
 
   const [wishlist, setWishlist] = useState<string[]>(() => {
@@ -114,17 +160,18 @@ export default function App() {
     try {
       const savedProfile = localStorage.getItem('krushimitraa_member_v1');
       if (savedProfile) return JSON.parse(savedProfile) as MemberProfile;
-      const legacyEmail = localStorage.getItem('krushimitraa_member_email');
-      if (legacyEmail) {
-        return {
-          name: legacyEmail.split('@')[0] || legacyEmail,
-          contact: legacyEmail,
-          role: 'customer',
-        };
-      }
       return null;
     } catch {
       return null;
+    }
+  });
+
+  const [expertLeads, setExpertLeads] = useState<AgriExpertLead[]>(() => {
+    try {
+      const savedLeads = localStorage.getItem('krushimitraa_expert_leads_v1');
+      return savedLeads ? (JSON.parse(savedLeads) as AgriExpertLead[]) : [];
+    } catch {
+      return [];
     }
   });
 
@@ -132,12 +179,28 @@ export default function App() {
     try {
       localStorage.setItem(
         'krushimitraa_cart_v1',
-        JSON.stringify(cart.map((c) => ({ id: c.product.id, quantity: c.quantity })))
+        JSON.stringify(
+          cart.map((c) => ({
+            id: c.product.id,
+            quantity: c.quantity,
+            selectedPackLabel: c.selectedPackLabel ?? c.product.weight,
+            unitPrice: c.unitPrice ?? c.product.price,
+            unitMrp: c.unitMrp ?? c.product.mrp,
+          }))
+        )
       );
     } catch {
       // ignore
     }
   }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('krushimitraa_orders_v1', JSON.stringify(orders));
+    } catch {
+      // ignore
+    }
+  }, [orders]);
 
   useEffect(() => {
     try {
@@ -151,15 +214,21 @@ export default function App() {
     try {
       if (memberProfile) {
         localStorage.setItem('krushimitraa_member_v1', JSON.stringify(memberProfile));
-        localStorage.setItem('krushimitraa_member_email', memberProfile.contact);
       } else {
         localStorage.removeItem('krushimitraa_member_v1');
-        localStorage.removeItem('krushimitraa_member_email');
       }
     } catch {
       // ignore
     }
   }, [memberProfile]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('krushimitraa_expert_leads_v1', JSON.stringify(expertLeads));
+    } catch {
+      // ignore
+    }
+  }, [expertLeads]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -168,33 +237,106 @@ export default function App() {
     }, 2400);
   };
 
-  const handleAddToCart = (product: Product) => {
+  const handleExpertLeadCaptured = (lead: AgriExpertLead) => {
+    setExpertLeads((prev) => [lead, ...prev]);
+    const alertText = formatText(t.concierge.confirmAlertToast, {
+      id: lead.leadId,
+      phone: lead.phone,
+    });
+    setConfirmAlert(alertText);
+    window.setTimeout(() => {
+      setConfirmAlert((prev) => (prev === alertText ? null : prev));
+    }, 6500);
+  };
+
+  const triggerFlyToCart = (product: Product, sourceEl?: HTMLElement | null) => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    const targetEl = document.querySelector<HTMLElement>('[data-cart-target="header"]');
+    const targetRect = targetEl?.getBoundingClientRect();
+    const endX =
+      targetRect && targetRect.width > 0
+        ? targetRect.left + targetRect.width / 2
+        : window.innerWidth - 36;
+    const endY =
+      targetRect && targetRect.height > 0 ? targetRect.top + targetRect.height / 2 : 28;
+
+    let startX = window.innerWidth / 2;
+    let startY = window.innerHeight * 0.65;
+
+    if (sourceEl) {
+      const cardImg = sourceEl.closest('article')?.querySelector('img');
+      const rect = (cardImg ?? sourceEl).getBoundingClientRect();
+      startX = rect.left + rect.width / 2;
+      startY = rect.top + rect.height / 2;
+    }
+
+    const id = Date.now() + Math.random();
+    setFlyItems((prev) => [
+      ...prev,
+      { id, image: product.image, startX, startY, endX, endY },
+    ]);
+  };
+
+  const handleAddToCart = (
+    product: Product,
+    qty = 1,
+    pack?: PackOption,
+    sourceEl?: HTMLElement | null
+  ) => {
     if (!product.inStock) return;
+    const packLabel = pack?.label ?? product.weight;
+    const unitPrice = pack?.price ?? product.price;
+    const unitMrp = pack?.mrp ?? product.mrp;
+
     setCart((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
+      const existing = prev.find(
+        (item) =>
+          item.product.id === product.id &&
+          (item.selectedPackLabel ?? item.product.weight) === packLabel
+      );
       if (existing) {
         return prev.map((item) =>
-          item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.product.id === product.id &&
+          (item.selectedPackLabel ?? item.product.weight) === packLabel
+            ? { ...item, quantity: item.quantity + qty }
+            : item
         );
       }
-      return [...prev, { product, quantity: 1 }];
+      return [
+        ...prev,
+        { product, quantity: qty, selectedPackLabel: packLabel, unitPrice, unitMrp },
+      ];
     });
+    triggerFlyToCart(product, sourceEl);
     const localizedName = getProductCopy(product).name;
     showToast(formatText(t.shop.addedToBagToast, { name: localizedName }));
   };
 
-  const handleUpdateQty = (productId: string, delta: number) => {
+  const handleUpdateQty = (productId: string, delta: number, packLabel?: string) => {
     setCart((prev) =>
       prev
-        .map((item) =>
-          item.product.id === productId ? { ...item, quantity: item.quantity + delta } : item
-        )
+        .map((item) => {
+          const matchesId = item.product.id === productId;
+          const matchesPack =
+            !packLabel || (item.selectedPackLabel ?? item.product.weight) === packLabel;
+          return matchesId && matchesPack
+            ? { ...item, quantity: item.quantity + delta }
+            : item;
+        })
         .filter((item) => item.quantity > 0)
     );
   };
 
-  const handleRemoveItem = (productId: string) => {
-    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+  const handleRemoveItem = (productId: string, packLabel?: string) => {
+    setCart((prev) =>
+      prev.filter((item) => {
+        const matchesId = item.product.id === productId;
+        const matchesPack =
+          !packLabel || (item.selectedPackLabel ?? item.product.weight) === packLabel;
+        return !(matchesId && matchesPack);
+      })
+    );
   };
 
   const handleToggleWishlist = (productId: string) => {
@@ -205,7 +347,10 @@ export default function App() {
 
   const handleResetFilters = () => {
     setStoreSegment('all');
+    setSelectedCrop('all');
+    setSelectedProblem('all');
     setSelectedCategory('All Products');
+    setOffersOnly(false);
     setSelectedPrice('all');
     setMinRating(0);
     setSearchQuery('');
@@ -232,12 +377,24 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openShopWithCategory = (category?: CategoryFilter, farmerSegmentOnly?: boolean) => {
-    if (farmerSegmentOnly && (!category || category === 'All Products')) {
+  const openShopWithOpts = (opts?: {
+    category?: CategoryFilter;
+    crop?: CropKey;
+    problem?: ProblemKey;
+    farmerSegmentOnly?: boolean;
+    offersOnly?: boolean;
+    searchQuery?: string;
+  }) => {
+    setSelectedCrop(opts?.crop ?? 'all');
+    setSelectedProblem(opts?.problem ?? 'all');
+    setOffersOnly(Boolean(opts?.offersOnly));
+    setSearchQuery(opts?.searchQuery ?? '');
+
+    if (opts?.category && opts.category !== 'All Products') {
+      handleSelectCategory(opts.category);
+    } else if (opts?.farmerSegmentOnly) {
       setStoreSegment('farmer');
       setSelectedCategory('All Products');
-    } else if (category) {
-      handleSelectCategory(category);
     } else {
       setStoreSegment('all');
       setSelectedCategory('All Products');
@@ -246,42 +403,83 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Live category counts respecting search, price, and rating filters (cross-language search!)
+  const handleReorder = (order: OrderConfirmation) => {
+    order.items.forEach((it) => {
+      const prod = PRODUCTS.find((p) => p.id === it.productId);
+      if (prod && prod.inStock) {
+        const pack = prod.packOptions.find((pk) => pk.label === it.packLabel);
+        handleAddToCart(prod, it.quantity, pack);
+      }
+    });
+    setCartOpen(true);
+  };
+
+  const matchesSearchQuery = (p: Product, q: string) => {
+    if (!q) return true;
+    const loc = getProductCopy(p);
+    const terms = q.split(/\s+/).filter(Boolean);
+    const haystack = [
+      p.name,
+      p.subtitle,
+      p.microHeader,
+      p.originRegion,
+      p.category,
+      p.searchKeywords,
+      loc.name,
+      loc.subtitle,
+      loc.originRegion,
+      getCategoryLabel(p.category),
+      ...p.crops.map((c) => getCropLabel(c)),
+      ...p.problems.map((pr) => getProblemLabel(pr)),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return terms.every((term) => haystack.includes(term));
+  };
+
   const categoryCounts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const baseFiltered = PRODUCTS.filter((p) => {
-      const loc = getProductCopy(p);
-      const matchesSearch =
-        !q ||
-        p.name.toLowerCase().includes(q) ||
-        p.subtitle.toLowerCase().includes(q) ||
-        p.microHeader.toLowerCase().includes(q) ||
-        p.originRegion.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        loc.name.toLowerCase().includes(q) ||
-        loc.subtitle.toLowerCase().includes(q) ||
-        loc.originRegion.toLowerCase().includes(q) ||
-        getCategoryLabel(p.category).toLowerCase().includes(q);
+      const matchesCrop = selectedCrop === 'all' || p.crops.includes(selectedCrop);
+      const matchesProblem = selectedProblem === 'all' || p.problems.includes(selectedProblem);
+      const matchesOffer = !offersOnly || Boolean(p.isTodayOffer);
       const matchesPrice = matchesPriceRange(p.price, selectedPrice);
       const matchesRating = minRating === 0 || p.rating >= minRating;
-      return matchesSearch && matchesPrice && matchesRating;
+      return (
+        matchesCrop &&
+        matchesProblem &&
+        matchesOffer &&
+        matchesPrice &&
+        matchesRating &&
+        matchesSearchQuery(p, q)
+      );
     });
 
     const counts: Record<CategoryFilter, number> = {
       'All Products': baseFiltered.length,
+      'Bio-Pesticides': 0,
+      'Organic Fertilizers': 0,
+      'Desi Organic Seeds': 0,
+      'Traps & Lures': 0,
+      'Wild Forest Honey': 0,
       'Whole Spices': 0,
       'Stone Ground': 0,
-      'Wild Forest Honey': 0,
       'Traditional Oils': 0,
-      'Desi Organic Seeds': 0,
-      'Organic Fertilizers': 0,
-      'Bio-Pesticides': 0,
     };
     baseFiltered.forEach((p) => {
       counts[p.category] += 1;
     });
     return counts;
-  }, [searchQuery, selectedPrice, minRating, getProductCopy, getCategoryLabel]);
+  }, [
+    searchQuery,
+    selectedCrop,
+    selectedProblem,
+    offersOnly,
+    selectedPrice,
+    minRating,
+    getProductCopy,
+    getCategoryLabel,
+  ]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -289,22 +487,22 @@ export default function App() {
       const matchesSegment =
         storeSegment === 'all' ||
         (storeSegment === 'farmer' ? isFarmerCategory(p.category) : !isFarmerCategory(p.category));
+      const matchesCrop = selectedCrop === 'all' || p.crops.includes(selectedCrop);
+      const matchesProblem = selectedProblem === 'all' || p.problems.includes(selectedProblem);
+      const matchesOffer = !offersOnly || Boolean(p.isTodayOffer);
       const matchesCat = selectedCategory === 'All Products' || p.category === selectedCategory;
       const matchesPrice = matchesPriceRange(p.price, selectedPrice);
       const matchesRating = minRating === 0 || p.rating >= minRating;
-      const loc = getProductCopy(p);
-      const matchesSearch =
-        !q ||
-        p.name.toLowerCase().includes(q) ||
-        p.subtitle.toLowerCase().includes(q) ||
-        p.microHeader.toLowerCase().includes(q) ||
-        p.originRegion.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        loc.name.toLowerCase().includes(q) ||
-        loc.subtitle.toLowerCase().includes(q) ||
-        loc.originRegion.toLowerCase().includes(q) ||
-        getCategoryLabel(p.category).toLowerCase().includes(q);
-      return matchesSegment && matchesCat && matchesPrice && matchesRating && matchesSearch;
+      return (
+        matchesSegment &&
+        matchesCrop &&
+        matchesProblem &&
+        matchesOffer &&
+        matchesCat &&
+        matchesPrice &&
+        matchesRating &&
+        matchesSearchQuery(p, q)
+      );
     });
 
     const sorted = [...list];
@@ -324,13 +522,18 @@ export default function App() {
       case 'featured':
       default:
         sorted.sort(
-          (a, b) => Number(b.isFeatured) - Number(a.isFeatured) || b.reviewCount - a.reviewCount
+          (a, b) =>
+            Number(isFarmerCategory(b.category)) - Number(isFarmerCategory(a.category)) ||
+            b.farmerUsersCount - a.farmerUsersCount
         );
         break;
     }
     return sorted;
   }, [
     storeSegment,
+    selectedCrop,
+    selectedProblem,
+    offersOnly,
     selectedCategory,
     selectedPrice,
     minRating,
@@ -342,32 +545,41 @@ export default function App() {
 
   const hasActiveFilters =
     storeSegment !== 'all' ||
+    selectedCrop !== 'all' ||
+    selectedProblem !== 'all' ||
+    offersOnly ||
     selectedCategory !== 'All Products' ||
     selectedPrice !== 'all' ||
     minRating > 0 ||
     searchQuery.trim().length > 0;
 
   const activeFilterCount =
+    (selectedCrop !== 'all' ? 1 : 0) +
+    (selectedProblem !== 'all' ? 1 : 0) +
+    (offersOnly ? 1 : 0) +
     (selectedCategory !== 'All Products' ? 1 : 0) +
     (selectedPrice !== 'all' ? 1 : 0) +
     (minRating > 0 ? 1 : 0);
 
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   const getCartQuantity = (productId: string) =>
-    cart.find((item) => item.product.id === productId)?.quantity ?? 0;
+    cart
+      .filter((item) => item.product.id === productId)
+      .reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1E293B]">
-      {/* Top Bar & Enhanced Mobile Bottom Thumb Bar */}
+      {/* First-Visit Full-Screen Language Picker */}
+      <LanguageSplashModal />
+
+      {/* Clean 4-item Mobile Header + 5-tab Fixed Bottom Navigation */}
       <Header
         activeSection={activeSection}
         onNavigate={navigateTo}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={totalCartItems}
-        cartSubtotal={cartSubtotal}
         cartOpen={cartOpen}
         onOpenCart={() => setCartOpen(true)}
         onOpenWhatsApp={() => {
@@ -392,30 +604,40 @@ export default function App() {
                 wishlist={wishlist}
                 getCartQuantity={getCartQuantity}
                 onToggleWishlist={handleToggleWishlist}
-                onAddToCart={handleAddToCart}
-                onUpdateQty={handleUpdateQty}
+                onAddToCart={(p, sourceEl) => handleAddToCart(p, 1, undefined, sourceEl)}
+                onUpdateQty={(id, delta) => handleUpdateQty(id, delta)}
                 onInspectProduct={(product, startIn3D) =>
                   setInspectedProduct({ product, initialMode: startIn3D ? '3d' : 'photo' })
                 }
-                onGoToShop={openShopWithCategory}
-                onGoToStory={() => navigateTo('story')}
+                onGoToShop={openShopWithOpts}
                 onGoToPurity={() => navigateTo('purity')}
+                onOpenWhatsApp={() => {
+                  setWhatsAppProduct(null);
+                  setWhatsAppOpen(true);
+                }}
+              />
+            ) : activeSection === 'orders' ? (
+              <OrdersView
+                orders={orders}
+                onReorder={handleReorder}
+                onGoToShop={() => openShopWithOpts({ farmerSegmentOnly: true })}
               />
             ) : activeSection === 'purity' ? (
               <PuritySection
                 onInspectProduct={(product, startIn3D) =>
                   setInspectedProduct({ product, initialMode: startIn3D ? '3d' : 'photo' })
                 }
-                onGoToShop={() => openShopWithCategory('All Products')}
+                onGoToShop={() => openShopWithOpts({})}
               />
             ) : activeSection === 'profile' ? (
               <ProfileSection
                 member={memberProfile}
                 wishlistCount={wishlist.length}
                 cartCount={totalCartItems}
+                expertLeads={expertLeads}
                 onSignIn={setMemberProfile}
                 onSignOut={() => setMemberProfile(null)}
-                onOpenShop={() => openShopWithCategory('All Products')}
+                onOpenShop={() => openShopWithOpts({})}
                 onOpenBag={() => setCartOpen(true)}
                 onOpenPurity={() => navigateTo('purity')}
                 onOpenPrivacy={() => navigateTo('privacy')}
@@ -424,12 +646,12 @@ export default function App() {
               <PrivacyPolicySection onBack={() => navigateTo('profile')} />
             ) : activeSection === 'story' ? (
               <StoryAndCultureSection
-                onGoToShop={openShopWithCategory}
+                onGoToShop={(cat) => openShopWithOpts({ category: cat })}
                 onGoToPurity={() => navigateTo('purity')}
                 onInspectProduct={(product, startIn3D) =>
                   setInspectedProduct({ product, initialMode: startIn3D ? '3d' : 'photo' })
                 }
-                onAddToCart={handleAddToCart}
+                onAddToCart={(p) => handleAddToCart(p)}
               />
             ) : activeSection === 'contact' ? (
               <ContactSection
@@ -439,32 +661,27 @@ export default function App() {
                 }}
               />
             ) : (
-              /* ORDER-FIRST PRODUCT LISTING & FILTERS PAGE (/shop) */
+              /* PROBLEM-FIRST & CROP-FIRST SHOP PAGE */
               <>
-                {/* Compact Conversion-Focused Shop Header */}
                 <section className="relative overflow-hidden bg-[#FAF8F5] border-b border-[#E6DFD3]">
                   <BotanicalBackdrop className="opacity-70" />
-                  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-4">
+                  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-4">
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                       <div>
                         <span className="text-xs font-semibold tracking-wider text-[#C88A2E] uppercase">
                           {t.brand.domain} · {t.shop.storeKicker}
                         </span>
-                        <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#1E293B] mt-1">
-                          {selectedCategory !== 'All Products'
-                            ? getCategoryLabel(selectedCategory)
-                            : storeSegment === 'farmer'
-                              ? t.shop.segmentFarmer
-                              : storeSegment === 'kitchen'
-                                ? t.shop.segmentKitchen
+                        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E293B] mt-1">
+                          {selectedCrop !== 'all'
+                            ? getCropLabel(selectedCrop)
+                            : selectedProblem !== 'all'
+                              ? getProblemLabel(selectedProblem)
+                              : selectedCategory !== 'All Products'
+                                ? getCategoryLabel(selectedCategory)
                                 : t.shop.storeTitle}
                         </h1>
-                        <p className="text-xs sm:text-sm text-[#475569] mt-1">
-                          {t.shop.storeSubtitle}
-                        </p>
                       </div>
 
-                      {/* Segment Switcher: Grid on mobile (no horizontal scroll), inline on desktop */}
                       <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E2D9C8] w-full md:w-auto">
                         {(
                           [
@@ -479,7 +696,7 @@ export default function App() {
                               key={seg.id}
                               type="button"
                               onClick={() => handleSelectSegment(seg.id)}
-                              className={`min-h-[38px] px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap min-w-0 ${
+                              className={`min-h-[40px] px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap min-w-0 ${
                                 active
                                   ? 'bg-[#1B3B2B] text-[#FAF8F5]'
                                   : 'text-[#475569] hover:text-[#1B3B2B]'
@@ -493,53 +710,71 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Wrapped Category Filter Tabs on Tablet/Desktop (Mobile uses tidy Filter Drawer + Dropdowns — ZERO horizontal scroll) */}
-                    <div
-                      className="hidden md:flex md:flex-wrap items-center gap-1.5 pt-1"
-                      role="tablist"
-                      aria-label={t.shop.categoryLabel}
-                    >
-                      {CATEGORY_OPTIONS.map((cat) => {
-                        const active = selectedCategory === cat;
-                        return (
-                          <button
-                            key={cat}
-                            type="button"
-                            role="tab"
-                            aria-selected={active}
-                            onClick={() => handleSelectCategory(cat)}
-                            className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                              active
-                                ? 'bg-[#1B3B2B] text-[#FAF8F5]'
-                                : 'bg-white text-[#334155] border border-[#E2D9C8] hover:bg-[#EFEAE0]'
-                            }`}
-                          >
-                            {getCategoryLabel(cat)}
-                          </button>
-                        );
-                      })}
+                    {/* Wrapped Quick Crop & Problem Selectors (Zero horizontal scroll) */}
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold text-[#1B3B2B] mr-1">
+                          {t.shop.shopByCrop}:
+                        </span>
+                        {(['all', ...CROP_KEYS] as CropKey[]).map((crop) => {
+                          const active = selectedCrop === crop;
+                          return (
+                            <button
+                              key={crop}
+                              type="button"
+                              onClick={() => setSelectedCrop(crop)}
+                              className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#1B3B2B] text-[#FAF8F5]'
+                                  : 'bg-white text-[#334155] border border-[#E2D9C8] hover:bg-[#EFEAE0]'
+                              }`}
+                            >
+                              {getCropLabel(crop)}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold text-[#C88A2E] mr-1">
+                          {t.shop.shopByProblem}:
+                        </span>
+                        {(['all', ...PROBLEM_KEYS] as ProblemKey[]).map((problem) => {
+                          const active = selectedProblem === problem;
+                          return (
+                            <button
+                              key={problem}
+                              type="button"
+                              onClick={() => setSelectedProblem(problem)}
+                              className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#B91C1C] text-white'
+                                  : 'bg-white text-[#334155] border border-[#E2D9C8] hover:bg-[#EFEAE0]'
+                              }`}
+                            >
+                              {getProblemLabel(problem)}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 </section>
 
-                {/* Trust & Info Strip + Catalog Controls */}
-                <section
-                  className="bg-white border-b border-[#E6DFD3]"
-                  aria-label="Storefront assurances and sorting"
-                >
+                {/* Controls & Sort Bar */}
+                <section className="bg-white border-b border-[#E6DFD3]">
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-                    {/* Value Propositions Row */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-[#EFEAE0] text-xs text-[#334155]">
                       <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
-                        <span className="inline-flex items-center gap-1.5 font-medium">
+                        <span className="inline-flex items-center gap-1.5 font-semibold">
                           <Truck className="w-4 h-4 text-[#1B3B2B]" />
-                          <span>{t.shop.trustDelivery}</span>
+                          <span>{t.home.trustCod}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-medium">
+                        <span className="inline-flex items-center gap-1.5 font-semibold">
                           <CheckCircle2 className="w-4 h-4 text-[#1B3B2B]" />
                           <span>{t.shop.trustNatural}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-medium">
+                        <span className="inline-flex items-center gap-1.5 font-semibold">
                           <PackageCheck className="w-4 h-4 text-[#1B3B2B]" />
                           <span>{t.shop.trustPacked}</span>
                         </span>
@@ -552,7 +787,6 @@ export default function App() {
                       </span>
                     </div>
 
-                    {/* Clean Mobile & Desktop Controls Bar (No horizontal overflow) */}
                     <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
                       <button
                         type="button"
@@ -572,7 +806,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setMobileFiltersOpen(true)}
-                        className="lg:hidden col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl border border-[#1B3B2B] bg-[#FAF8F5] hover:bg-[#EFEAE0] text-xs font-semibold text-[#1B3B2B] cursor-pointer whitespace-nowrap"
+                        className="lg:hidden col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#1B3B2B] bg-[#FAF8F5] hover:bg-[#EFEAE0] text-xs font-bold text-[#1B3B2B] cursor-pointer whitespace-nowrap"
                       >
                         <SlidersHorizontal className="w-4 h-4" />
                         <span>{t.shop.filters}</span>
@@ -588,7 +822,7 @@ export default function App() {
                         <select
                           value={selectedCategory}
                           onChange={(e) => handleSelectCategory(e.target.value as CategoryFilter)}
-                          className="w-full min-h-[42px] lg:min-h-[40px] px-3 rounded-xl sm:rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
+                          className="w-full min-h-[44px] lg:min-h-[40px] px-3 rounded-xl sm:rounded-lg border border-[#E2D9C8] bg-[#FAF8F5] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
                         >
                           {CATEGORY_OPTIONS.map((cat) => (
                             <option key={cat} value={cat}>
@@ -606,7 +840,7 @@ export default function App() {
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value as SortOption)}
                             aria-label={t.shop.sortBy}
-                            className="w-full min-h-[42px] lg:min-h-[40px] px-3 rounded-xl sm:rounded-lg border border-[#E2D9C8] bg-white text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
+                            className="w-full min-h-[44px] lg:min-h-[40px] px-3 rounded-xl sm:rounded-lg border border-[#E2D9C8] bg-white text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1B3B2B] cursor-pointer"
                           >
                             <option value="featured">{t.shop.sortOptions.featured}</option>
                             <option value="price-asc">{t.shop.sortOptions['price-asc']}</option>
@@ -618,21 +852,36 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Active Filter Summary Bar */}
                     {hasActiveFilters && (
                       <div className="mt-3 pt-2.5 border-t border-[#EFEAE0] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
                         <span className="text-[#64748B]">{t.shop.active}:</span>
-                        {storeSegment !== 'all' && selectedCategory === 'All Products' && (
+                        {selectedCrop !== 'all' && (
                           <button
                             type="button"
-                            onClick={() => setStoreSegment('all')}
-                            className="inline-flex items-center gap-1 font-medium text-[#1B3B2B] hover:underline cursor-pointer"
+                            onClick={() => setSelectedCrop('all')}
+                            className="inline-flex items-center gap-1 font-semibold text-[#1B3B2B] hover:underline cursor-pointer"
                           >
-                            <span>
-                              {storeSegment === 'farmer'
-                                ? t.shop.segmentFarmer
-                                : t.shop.segmentKitchen}
-                            </span>
+                            <span>{getCropLabel(selectedCrop)}</span>
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
+                        {selectedProblem !== 'all' && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProblem('all')}
+                            className="inline-flex items-center gap-1 font-semibold text-[#B91C1C] hover:underline cursor-pointer"
+                          >
+                            <span>{getProblemLabel(selectedProblem)}</span>
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
+                        {offersOnly && (
+                          <button
+                            type="button"
+                            onClick={() => setOffersOnly(false)}
+                            className="inline-flex items-center gap-1 font-semibold text-[#C88A2E] hover:underline cursor-pointer"
+                          >
+                            <span>{t.shop.todayOffersOnly}</span>
                             <X className="w-3 h-3" />
                           </button>
                         )}
@@ -643,28 +892,6 @@ export default function App() {
                             className="inline-flex items-center gap-1 font-medium text-[#1B3B2B] hover:underline cursor-pointer"
                           >
                             <span>{getCategoryLabel(selectedCategory)}</span>
-                            <X className="w-3 h-3" />
-                          </button>
-                        )}
-                        {selectedPrice !== 'all' && (
-                          <button
-                            type="button"
-                            onClick={() => setSelectedPrice('all')}
-                            className="inline-flex items-center gap-1 font-medium text-[#1B3B2B] hover:underline cursor-pointer"
-                          >
-                            <span>{t.shop.priceOptions[selectedPrice]}</span>
-                            <X className="w-3 h-3" />
-                          </button>
-                        )}
-                        {minRating > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setMinRating(0)}
-                            className="inline-flex items-center gap-1 font-medium text-[#1B3B2B] hover:underline cursor-pointer"
-                          >
-                            <span>
-                              {minRating}★ {t.shop.andUp}
-                            </span>
                             <X className="w-3 h-3" />
                           </button>
                         )}
@@ -681,7 +908,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleResetFilters}
-                          className="ml-auto text-xs font-semibold text-[#B91C1C] hover:underline cursor-pointer"
+                          className="ml-auto text-xs font-bold text-[#B91C1C] hover:underline cursor-pointer"
                         >
                           {t.shop.clearAll}
                         </button>
@@ -690,89 +917,76 @@ export default function App() {
                   </div>
                 </section>
 
-                {/* Main Catalog: Traditional Indian Backdrop + Left Collapsible Sidebar + 3-Column Grid */}
                 <section className="relative overflow-x-clip border-b border-[#E6DFD3]">
                   <TraditionalCatalogBackdrop />
                   <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
                     <div className="flex items-start gap-8">
-                    {desktopSidebarOpen && (
-                      <FilterSidebar
-                        selectedCategory={selectedCategory}
-                        onSelectCategory={handleSelectCategory}
-                        categoryCounts={categoryCounts}
-                        selectedPrice={selectedPrice}
-                        onSelectPrice={setSelectedPrice}
-                        minRating={minRating}
-                        onSelectMinRating={setMinRating}
-                        onResetFilters={handleResetFilters}
-                        hasActiveFilters={hasActiveFilters}
-                        totalMatching={filteredProducts.length}
-                        mobileOpen={mobileFiltersOpen}
-                        onCloseMobile={() => setMobileFiltersOpen(false)}
-                      />
-                    )}
-
-                    {!desktopSidebarOpen && mobileFiltersOpen && (
-                      <FilterSidebar
-                        selectedCategory={selectedCategory}
-                        onSelectCategory={handleSelectCategory}
-                        categoryCounts={categoryCounts}
-                        selectedPrice={selectedPrice}
-                        onSelectPrice={setSelectedPrice}
-                        minRating={minRating}
-                        onSelectMinRating={setMinRating}
-                        onResetFilters={handleResetFilters}
-                        hasActiveFilters={hasActiveFilters}
-                        totalMatching={filteredProducts.length}
-                        mobileOpen={mobileFiltersOpen}
-                        onCloseMobile={() => setMobileFiltersOpen(false)}
-                      />
-                    )}
-
-                    {/* Product Grid */}
-                    <div className="flex-1 min-w-0">
-                      {filteredProducts.length === 0 ? (
-                        <div className="bg-white rounded-2xl border border-[#E6DFD3] p-10 text-center">
-                          <h2 className="font-serif text-xl font-semibold text-[#1E293B]">
-                            {t.shop.noMatchesTitle}
-                          </h2>
-                          <p className="text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">
-                            {t.shop.noMatchesDesc}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={handleResetFilters}
-                            className="mt-5 min-h-[44px] px-6 rounded-xl bg-[#1B3B2B] text-[#FAF8F5] text-sm font-semibold hover:bg-[#142D20] cursor-pointer"
-                          >
-                            {t.shop.resetAllFilters}
-                          </button>
-                        </div>
-                      ) : (
-                        <div
-                          className={`grid grid-cols-1 sm:grid-cols-2 ${
-                            desktopSidebarOpen ? 'xl:grid-cols-3' : 'lg:grid-cols-3 xl:grid-cols-4'
-                          } gap-5 sm:gap-6`}
-                        >
-                          {filteredProducts.map((product) => (
-                            <ProductCard
-                              key={product.id}
-                              product={product}
-                              cartQuantity={getCartQuantity(product.id)}
-                              isWishlisted={wishlist.includes(product.id)}
-                              onToggleWishlist={handleToggleWishlist}
-                              onAddToCart={handleAddToCart}
-                              onUpdateQty={handleUpdateQty}
-                              onInspectProduct={(p, startIn3D) =>
-                                setInspectedProduct({
-                                  product: p,
-                                  initialMode: startIn3D ? '3d' : 'photo',
-                                })
-                              }
-                            />
-                          ))}
-                        </div>
+                      {(desktopSidebarOpen || mobileFiltersOpen) && (
+                        <FilterSidebar
+                          selectedCrop={selectedCrop}
+                          onSelectCrop={setSelectedCrop}
+                          selectedProblem={selectedProblem}
+                          onSelectProblem={setSelectedProblem}
+                          selectedCategory={selectedCategory}
+                          onSelectCategory={handleSelectCategory}
+                          categoryCounts={categoryCounts}
+                          selectedPrice={selectedPrice}
+                          onSelectPrice={setSelectedPrice}
+                          minRating={minRating}
+                          onSelectMinRating={setMinRating}
+                          onResetFilters={handleResetFilters}
+                          hasActiveFilters={hasActiveFilters}
+                          totalMatching={filteredProducts.length}
+                          mobileOpen={mobileFiltersOpen}
+                          onCloseMobile={() => setMobileFiltersOpen(false)}
+                        />
                       )}
-                    </div>
+
+                      <div className="flex-1 min-w-0">
+                        {filteredProducts.length === 0 ? (
+                          <div className="bg-white rounded-2xl border border-[#E6DFD3] p-10 text-center">
+                            <h2 className="font-serif text-xl font-semibold text-[#1E293B]">
+                              {t.shop.noMatchesTitle}
+                            </h2>
+                            <p className="text-sm text-[#64748B] mt-1.5 max-w-md mx-auto">
+                              {t.shop.noMatchesDesc}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={handleResetFilters}
+                              className="mt-5 min-h-[48px] px-6 rounded-xl bg-[#1B3B2B] text-[#FAF8F5] text-sm font-semibold hover:bg-[#142D20] cursor-pointer"
+                            >
+                              {t.shop.resetAllFilters}
+                            </button>
+                          </div>
+                        ) : (
+                          <div
+                            className={`grid grid-cols-1 sm:grid-cols-2 ${
+                              desktopSidebarOpen
+                                ? 'xl:grid-cols-3'
+                                : 'lg:grid-cols-3 xl:grid-cols-4'
+                            } gap-5 sm:gap-6`}
+                          >
+                            {filteredProducts.map((product) => (
+                              <ProductCard
+                                key={product.id}
+                                product={product}
+                                cartQuantity={getCartQuantity(product.id)}
+                                isWishlisted={wishlist.includes(product.id)}
+                                onToggleWishlist={handleToggleWishlist}
+                                onAddToCart={(p, sourceEl) => handleAddToCart(p, 1, undefined, sourceEl)}
+                                onUpdateQty={(id, delta) => handleUpdateQty(id, delta)}
+                                onInspectProduct={(p, startIn3D) =>
+                                  setInspectedProduct({
+                                    product: p,
+                                    initialMode: startIn3D ? '3d' : 'photo',
+                                  })
+                                }
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </section>
@@ -784,7 +998,6 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Heritage & Compliance Footer */}
       <Footer
         onSelectCategory={handleSelectCategory}
         onNavigate={navigateTo}
@@ -794,7 +1007,6 @@ export default function App() {
         }}
       />
 
-      {/* Interactive Product Detail & 3D Studio Modal */}
       <ProductDetailModal
         key={
           inspectedProduct
@@ -811,6 +1023,7 @@ export default function App() {
         onAddToCart={handleAddToCart}
         onUpdateQty={handleUpdateQty}
         onToggleWishlist={handleToggleWishlist}
+        onInspectOther={(other) => setInspectedProduct({ product: other, initialMode: 'photo' })}
         onAskWhatsApp={(p) => {
           setInspectedProduct(null);
           setWhatsAppProduct(p);
@@ -818,7 +1031,6 @@ export default function App() {
         }}
       />
 
-      {/* Slide-Out Cart Drawer */}
       <CartDrawer
         isOpen={cartOpen}
         items={cart}
@@ -826,17 +1038,23 @@ export default function App() {
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearCart={() => setCart([])}
+        onOrderPlaced={(newOrder) => setOrders((prev) => [newOrder, ...prev])}
       />
 
-      {/* Floating WhatsApp Concierge */}
       <WhatsAppConcierge
         isOpen={whatsAppOpen}
         contextProduct={whatsAppProduct}
+        defaultFarmerName={memberProfile?.name ?? ''}
+        defaultPhone={
+          memberProfile?.contact && /^\d{10}$/.test(memberProfile.contact.replace(/\D/g, ''))
+            ? memberProfile.contact.replace(/\D/g, '')
+            : ''
+        }
         onToggle={() => setWhatsAppOpen((v) => !v)}
         onClose={() => setWhatsAppOpen(false)}
+        onLeadCaptured={handleExpertLeadCaptured}
       />
 
-      {/* Member Login Modal */}
       <LoginModal
         isOpen={loginOpen}
         userEmail={memberProfile?.contact ?? null}
@@ -852,7 +1070,32 @@ export default function App() {
         onSignOut={() => setMemberProfile(null)}
       />
 
-      {/* Crisp Cart Feedback Toast */}
+      <FlyToCartOverlay
+        items={flyItems}
+        onDone={(doneId) => setFlyItems((prev) => prev.filter((item) => item.id !== doneId))}
+      />
+
+      {confirmAlert && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-[75] w-[calc(100%-2rem)] max-w-md px-4 py-3 rounded-2xl bg-[#ECFDF5] border-2 border-[#16A34A] text-[#14532D] shadow-xl flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0" />
+            <span className="text-xs sm:text-sm font-bold leading-snug">{confirmAlert}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setConfirmAlert(null)}
+            className="p-1 rounded-lg hover:bg-[#DCFCE7] text-[#14532D] shrink-0 cursor-pointer"
+            aria-label="Dismiss confirmation alert"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
       {toastMessage && (
         <div
           role="status"

@@ -6,12 +6,14 @@ import {
   FlaskConical,
   Globe,
   LogOut,
+  PhoneCall,
   ShieldCheck,
   ShoppingBag,
   Sprout,
   Store,
   User,
 } from 'lucide-react';
+import { AgriExpertLead } from '../types';
 import { useLanguage, LANGUAGES } from '../i18n/LanguageContext';
 
 export interface MemberProfile {
@@ -24,6 +26,7 @@ interface ProfileSectionProps {
   member: MemberProfile | null;
   wishlistCount: number;
   cartCount: number;
+  expertLeads: AgriExpertLead[];
   onSignIn: (profile: MemberProfile) => void;
   onSignOut: () => void;
   onOpenShop: () => void;
@@ -36,6 +39,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
   member,
   wishlistCount,
   cartCount,
+  expertLeads,
   onSignIn,
   onSignOut,
   onOpenShop,
@@ -386,6 +390,50 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Captured Free Agri Expert Consultation Leads */}
+      {expertLeads.length > 0 && (
+        <div className="bg-white rounded-2xl border border-[#E6DFD3] p-5 sm:p-6 shadow-2xs space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <PhoneCall className="w-4 h-4 text-[#C88A2E]" />
+              <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#1E293B]">
+                {t.profile.expertLeadsTitle}
+              </h2>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#15803D] text-xs font-bold tabular-nums">
+              {expertLeads.length}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {expertLeads.map((lead) => (
+              <div
+                key={lead.leadId}
+                className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE3D5] space-y-1.5 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono font-bold text-[#1B3B2B]">#{lead.leadId}</span>
+                  <span className="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534] text-[10px] font-bold">
+                    {t.profile.leadCapturedBadge}
+                  </span>
+                </div>
+                <p className="font-bold text-[#1E293B]">
+                  {lead.farmerName} · +91 {lead.phone}
+                </p>
+                <p className="text-[#475569]">
+                  {lead.village}, {lead.district}
+                  {lead.crop && lead.crop !== '-' ? ` · ${lead.crop}` : ''}
+                </p>
+                {lead.productName && (
+                  <p className="font-semibold text-[#C88A2E] truncate">{lead.productName}</p>
+                )}
+                <p className="text-[#64748B] line-clamp-2">{lead.query}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 };
